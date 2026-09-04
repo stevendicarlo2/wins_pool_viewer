@@ -85,7 +85,6 @@ function MatchupCell({
 function App() {
   const [selectedTeams, setSelectedTeams] = useState<string[]>(loadSelectedTeams)
   const [showPastWeeks, setShowPastWeeks] = useState(false)
-  const [search, setSearch] = useState('')
 
   const teamsByCode = useMemo(
     () => new Map(schedule.teams.map((team) => [team.abbreviation, team])),
@@ -100,15 +99,6 @@ function App() {
   const visibleWeeks = showPastWeeks
     ? schedule.weeks
     : schedule.weeks.filter((week) => week.endsOn >= currentDate)
-
-  const filteredTeams = schedule.teams.filter((team) => {
-    const query = search.trim().toLowerCase()
-    return (
-      !query ||
-      team.name.toLowerCase().includes(query) ||
-      team.abbreviation.toLowerCase().includes(query)
-    )
-  })
 
   useEffect(() => {
     localStorage.setItem(STORAGE_KEY, JSON.stringify(selectedTeams))
@@ -147,11 +137,10 @@ function App() {
   }
 
   function renderDivision(conference: 'AFC' | 'NFC', division: Division) {
-    const teams = filteredTeams.filter(
+    const teams = schedule.teams.filter(
       (team) =>
         team.conference === conference && team.division === division,
     )
-    if (teams.length === 0) return null
 
     return (
       <fieldset className="division-group" key={`${conference}-${division}`}>
@@ -195,7 +184,7 @@ function App() {
               className="text-button"
               onClick={() =>
                 setSelectedTeams(
-                  filteredTeams.map((team) => team.abbreviation),
+                  schedule.teams.map((team) => team.abbreviation),
                 )
               }
             >
@@ -211,17 +200,6 @@ function App() {
             </button>
           </div>
         </div>
-
-        <label className="search-field">
-          <span className="visually-hidden">Search teams</span>
-          <span aria-hidden="true">⌕</span>
-          <input
-            type="search"
-            value={search}
-            onChange={(event) => setSearch(event.target.value)}
-            placeholder="Search by city, name, or abbreviation"
-          />
-        </label>
 
         <div className="package-picker">
           <span>Packages</span>
