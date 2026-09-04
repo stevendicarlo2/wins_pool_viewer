@@ -117,6 +117,10 @@ h2 {
   color: var(--orange);
 }
 
+.division-button.selected {
+  color: var(--orange);
+}
+
 .text-button:disabled {
   opacity: 0.4;
   cursor: default;
@@ -221,11 +225,10 @@ h2 {
 
 .team-option {
   display: grid;
-  grid-template-columns: 18px 36px minmax(0, 1fr);
+  grid-template-columns: 18px 16px 36px minmax(0, 1fr);
   align-items: center;
   gap: 6px;
   padding: 4px 2px;
-  cursor: pointer;
   font-size: 0.82rem;
 }
 
@@ -238,6 +241,22 @@ h2 {
   height: 16px;
   margin: 0;
   accent-color: var(--green);
+}
+
+.pin-slot {
+  display: grid;
+  width: 16px;
+  place-items: center;
+}
+
+.group-pin {
+  font-size: 0.72rem;
+  line-height: 1;
+}
+
+.team-option-label {
+  display: contents;
+  cursor: pointer;
 }
 
 .team-code {
@@ -376,6 +395,18 @@ h2 {
   background: var(--orange-light);
 }
 
+.matchup-cell.no-count-cell {
+  background:
+    repeating-linear-gradient(
+      -45deg,
+      rgba(102, 113, 106, 0.08),
+      rgba(102, 113, 106, 0.08) 5px,
+      rgba(102, 113, 106, 0.18) 5px,
+      rgba(102, 113, 106, 0.18) 10px
+    ),
+    #ecece7;
+}
+
 .bye-cell {
   background:
     repeating-linear-gradient(
@@ -403,6 +434,20 @@ h2 {
 
 .opponent-name {
   display: none;
+}
+
+.no-count-badge {
+  display: inline-block;
+  margin-top: 3px;
+  padding: 1px 4px;
+  border: 1px solid #929992;
+  background: rgba(255, 255, 255, 0.72);
+  color: #555e58;
+  font-size: 0.5rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  line-height: 1.2;
+  text-transform: uppercase;
 }
 
 .bye-label {
@@ -433,6 +478,12 @@ h2 {
   border-radius: 50%;
 }
 
+.legend-swatch {
+  width: 13px;
+  height: 10px;
+  border: 1px solid #929992;
+}
+
 .home-dot {
   background: var(--green);
 }
@@ -443,6 +494,17 @@ h2 {
 
 .bye-dot {
   background: #aeb0aa;
+}
+
+.no-count-swatch {
+  background:
+    repeating-linear-gradient(
+      -45deg,
+      #ecece7,
+      #ecece7 3px,
+      #cfd2ce 3px,
+      #cfd2ce 6px
+    );
 }
 
 footer {

@@ -1,7 +1,14 @@
 import { useEffect, useMemo, useState } from 'react'
 import scheduleJson from './data/schedule-2026.json'
-import { toggleSelection } from './toggle-selection.mjs'
+import {
+  getDisplayedTeams,
+  isGroupSuppliedTeam,
+  isNoCountMatchup,
+  toggleActiveGroup,
+  toggleManualTeam,
+} from './selection-state.mjs'
 import type {
+  Conference,
   Division,
   Matchup,
   ScheduleSnapshot,
@@ -10,7 +17,9 @@ import type {
 } from './types'
 
 const schedule = scheduleJson as ScheduleSnapshot
-const STORAGE_KEY = 'nfl-schedule-viewer:selected-teams'
+const LEGACY_SELECTED_TEAMS_KEY = 'nfl-schedule-viewer:selected-teams'
+const MANUAL_TEAMS_KEY = 'nfl-schedule-viewer:manual-teams'
+const ACTIVE_GROUP_KEY = 'nfl-schedule-viewer:active-group'
 const DIVISION_ORDER: Division[] = ['East', 'North', 'South', 'West']
 const TEAM_PACKAGES = [
   ['PHI', 'TB', 'MIN', 'ARI'],
@@ -22,12 +31,50 @@ const TEAM_PACKAGES = [
   ['MIA', 'TEN', 'PIT', 'LAC'],
   ['NYJ', 'JAX', 'BAL', 'KC'],
 ] as const
-const CONFERENCE_PRESETS = (['AFC', 'NFC'] as const).map((conference) => ({
-  label: conference,
-  teams: schedule.teams
-    .filter((team) => team.conference === conference)
-    .map((team) => team.abbreviation),
+
+interface TeamGroup {
+  id: string
+  label: string
+  teams: string[]
+  kind: 'conference' | 'division' | 'package'
+}
+
+const CONFERENCE_GROUPS: TeamGroup[] = (['AFC', 'NFC'] as const).map(
+  (conference) => ({
+    id: `conference:${conference.toLowerCase()}`,
+    label: conference,
+    teams: schedule.teams
+      .filter((team) => team.conference === conference)
+      .map((team) => team.abbreviation),
+    kind: 'conference',
+  }),
+)
+const DIVISION_GROUPS: TeamGroup[] = (['AFC', 'NFC'] as const).flatMap(
+  (conference) =>
+    DIVISION_ORDER.map((division) => ({
+      id: `division:${conference.toLowerCase()}-${division.toLowerCase()}`,
+      label: `${conference} ${division}`,
+      teams: schedule.teams
+        .filter(
+          (team) =>
+            team.conference === conference && team.division === division,
+        )
+        .map((team) => team.abbreviation),
+      kind: 'division',
+    })),
+)
+const PACKAGE_GROUPS: TeamGroup[] = TEAM_PACKAGES.map((teamPackage, index) => ({
+  id: `package:${index + 1}`,
+  label: teamPackage.join(' / '),
+  teams: [...teamPackage],
+  kind: 'package',
 }))
+const TEAM_GROUPS = [
+  ...CONFERENCE_GROUPS,
+  ...DIVISION_GROUPS,
+  ...PACKAGE_GROUPS,
+]
+const GROUPS_BY_ID = new Map(TEAM_GROUPS.map((group) => [group.id, group]))
 
 function getLocalDate() {
   const now = new Date()
@@ -35,18 +82,38 @@ function getLocalDate() {
   return new Date(now.getTime() - offset).toISOString().slice(0, 10)
 }
 
-function loadSelectedTeams() {
+function parseStoredTeams(value: string | null) {
   try {
-    const value = JSON.parse(localStorage.getItem(STORAGE_KEY) ?? '[]')
-    if (!Array.isArray(value)) return []
+    const parsedValue = JSON.parse(value ?? '[]')
+    if (!Array.isArray(parsedValue)) return []
 
     const validTeams = new Set(schedule.teams.map((team) => team.abbreviation))
-    return value.filter(
-      (team): team is string =>
-        typeof team === 'string' && validTeams.has(team),
-    )
+    return [
+      ...new Set(
+        parsedValue.filter(
+          (team): team is string =>
+            typeof team === 'string' && validTeams.has(team),
+        ),
+      ),
+    ]
   } catch {
     return []
+  }
+}
+
+function loadManualTeams() {
+  const storedManualTeams = localStorage.getItem(MANUAL_TEAMS_KEY)
+  return parseStoredTeams(
+    storedManualTeams ?? localStorage.getItem(LEGACY_SELECTED_TEAMS_KEY),
+  )
+}
+
+function loadActiveGroupId() {
+  try {
+    const value = JSON.parse(localStorage.getItem(ACTIVE_GROUP_KEY) ?? 'null')
+    return typeof value === 'string' && GROUPS_BY_ID.has(value) ? value : null
+  } catch {
+    return null
   }
 }
 
@@ -61,9 +128,11 @@ function formatImportedDate(value: string) {
 function MatchupCell({
   matchup,
   opponent,
+  noCount,
 }: {
   matchup: Matchup
   opponent?: Team
+  noCount: boolean
 }) {
   if (matchup.location === 'bye') {
     return (
@@ -75,16 +144,22 @@ function MatchupCell({
 
   const venueLabel = matchup.location === 'away' ? '@' : 'vs'
   return (
-    <td className={`matchup-cell ${matchup.location}`}>
+    <td
+      className={`matchup-cell ${matchup.location}${noCount ? ' no-count-cell' : ''}`}
+    >
       <span className="venue-label">{venueLabel}</span>
       <strong>{matchup.opponent}</strong>
       <span className="opponent-name">{opponent?.name}</span>
+      {noCount && <span className="no-count-badge">No count</span>}
     </td>
   )
 }
 
 function App() {
-  const [selectedTeams, setSelectedTeams] = useState<string[]>(loadSelectedTeams)
+  const [manualTeams, setManualTeams] = useState<string[]>(loadManualTeams)
+  const [activeGroupId, setActiveGroupId] = useState<string | null>(
+    loadActiveGroupId,
+  )
   const [showPastWeeks, setShowPastWeeks] = useState(false)
 
   const teamsByCode = useMemo(
@@ -92,7 +167,9 @@ function App() {
     [],
   )
 
-  const selectedTeamData = selectedTeams
+  const activeGroupTeams = GROUPS_BY_ID.get(activeGroupId ?? '')?.teams ?? []
+  const displayedTeams = getDisplayedTeams(manualTeams, activeGroupTeams)
+  const selectedTeamData = displayedTeams
     .map((code) => teamsByCode.get(code))
     .filter((team): team is Team => Boolean(team))
 
@@ -102,55 +179,82 @@ function App() {
     : schedule.weeks.filter((week) => week.endsOn >= currentDate)
 
   useEffect(() => {
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(selectedTeams))
-  }, [selectedTeams])
+    localStorage.setItem(MANUAL_TEAMS_KEY, JSON.stringify(manualTeams))
+  }, [manualTeams])
+
+  useEffect(() => {
+    localStorage.setItem(ACTIVE_GROUP_KEY, JSON.stringify(activeGroupId))
+  }, [activeGroupId])
 
   function toggleTeam(abbreviation: string) {
-    setSelectedTeams((current) =>
-      current.includes(abbreviation)
-        ? current.filter((team) => team !== abbreviation)
-        : [...current, abbreviation],
-    )
+    setManualTeams((current) => toggleManualTeam(current, abbreviation))
   }
 
-  function togglePreset(presetTeams: readonly string[]) {
-    setSelectedTeams((current) => toggleSelection(current, presetTeams))
+  function toggleGroup(groupId: string) {
+    setActiveGroupId((current) => toggleActiveGroup(current, groupId))
   }
 
-  function renderDivision(conference: 'AFC' | 'NFC', division: Division) {
+  function renderDivision(conference: Conference, division: Division) {
     const teams = schedule.teams.filter(
       (team) =>
         team.conference === conference && team.division === division,
     )
-    const divisionTeams = teams.map((team) => team.abbreviation)
-    const isSelected = divisionTeams.every((team) =>
-      selectedTeams.includes(team),
+    const divisionGroup = DIVISION_GROUPS.find(
+      (group) => group.label === `${conference} ${division}`,
     )
+    if (!divisionGroup) return null
+
+    const isActive = activeGroupId === divisionGroup.id
 
     return (
       <fieldset className="division-group" key={`${conference}-${division}`}>
         <legend>
           <button
             type="button"
-            className="division-button"
-            onClick={() => togglePreset(divisionTeams)}
-            title={`${isSelected ? 'Deselect' : 'Select'} every team in the ${conference} ${division}`}
-            aria-pressed={isSelected}
+            className={`division-button${isActive ? ' selected' : ''}`}
+            onClick={() => toggleGroup(divisionGroup.id)}
+            title={`${isActive ? 'Deactivate' : 'Activate'} the ${conference} ${division} group`}
+            aria-pressed={isActive}
           >
             {conference} {division}
           </button>
         </legend>
-        {teams.map((team) => (
-          <label className="team-option" key={team.abbreviation}>
-            <input
-              type="checkbox"
-              checked={selectedTeams.includes(team.abbreviation)}
-              onChange={() => toggleTeam(team.abbreviation)}
-            />
-            <span className="team-code">{team.abbreviation}</span>
-            <span>{team.name}</span>
-          </label>
-        ))}
+        {teams.map((team) => {
+          const isGroupSupplied = isGroupSuppliedTeam(
+            team.abbreviation,
+            manualTeams,
+            activeGroupTeams,
+          )
+
+          const checkboxId = `team-${team.abbreviation}`
+
+          return (
+            <div className="team-option" key={team.abbreviation}>
+              <input
+                id={checkboxId}
+                type="checkbox"
+                checked={manualTeams.includes(team.abbreviation)}
+                onChange={() => toggleTeam(team.abbreviation)}
+              />
+              <span className="pin-slot">
+                {isGroupSupplied && (
+                  <span
+                    className="group-pin"
+                    role="img"
+                    aria-label="Included by active group"
+                    title="Included by active group"
+                  >
+                    📌
+                  </span>
+                )}
+              </span>
+              <label className="team-option-label" htmlFor={checkboxId}>
+                <span className="team-code">{team.abbreviation}</span>
+                <span>{team.name}</span>
+              </label>
+            </div>
+          )
+        })}
       </fieldset>
     )
   }
@@ -164,23 +268,26 @@ function App() {
             <h2 id="team-picker-title">Choose teams</h2>
           </div>
           <div className="selection-actions">
-            <span>{selectedTeams.length} selected</span>
             <button
               type="button"
               className="text-button"
-              onClick={() =>
-                setSelectedTeams(
+              onClick={() => {
+                setManualTeams(
                   schedule.teams.map((team) => team.abbreviation),
                 )
-              }
+                setActiveGroupId(null)
+              }}
             >
-              Select shown
+              Select all
             </button>
             <button
               type="button"
               className="text-button"
-              onClick={() => setSelectedTeams([])}
-              disabled={selectedTeams.length === 0}
+              onClick={() => {
+                setManualTeams([])
+                setActiveGroupId(null)
+              }}
+              disabled={manualTeams.length === 0 && activeGroupId === null}
             >
               Clear
             </button>
@@ -190,38 +297,33 @@ function App() {
         <div className="package-picker">
           <span>Packages</span>
           <div className="package-list">
-            {CONFERENCE_PRESETS.map((preset) => {
-              const isSelected = preset.teams.every((team) =>
-                selectedTeams.includes(team),
-              )
+            {CONFERENCE_GROUPS.map((group) => {
+              const isActive = activeGroupId === group.id
 
               return (
                 <button
                   type="button"
-                  className={`package-button conference-preset${isSelected ? ' selected' : ''}`}
-                  key={preset.label}
-                  onClick={() => togglePreset(preset.teams)}
-                  aria-pressed={isSelected}
+                  className={`package-button conference-preset${isActive ? ' selected' : ''}`}
+                  key={group.id}
+                  onClick={() => toggleGroup(group.id)}
+                  aria-pressed={isActive}
                 >
-                  {preset.label}
+                  {group.label}
                 </button>
               )
             })}
-            {TEAM_PACKAGES.map((teamPackage) => {
-              const packageTeams = [...teamPackage]
-              const isSelected = packageTeams.every((team) =>
-                selectedTeams.includes(team),
-              )
+            {PACKAGE_GROUPS.map((group) => {
+              const isActive = activeGroupId === group.id
 
               return (
                 <button
                   type="button"
-                  className={`package-button${isSelected ? ' selected' : ''}`}
-                  key={packageTeams.join('-')}
-                  onClick={() => togglePreset(packageTeams)}
-                  aria-pressed={isSelected}
+                  className={`package-button${isActive ? ' selected' : ''}`}
+                  key={group.id}
+                  onClick={() => toggleGroup(group.id)}
+                  aria-pressed={isActive}
                 >
-                  {packageTeams.join(' / ')}
+                  {group.label}
                 </button>
               )
             })}
@@ -300,6 +402,11 @@ function App() {
                         <MatchupCell
                           key={week.number}
                           matchup={matchup}
+                          noCount={isNoCountMatchup(
+                            team.abbreviation,
+                            matchup.opponent,
+                            activeGroupTeams,
+                          )}
                           opponent={
                             matchup.opponent
                               ? teamsByCode.get(matchup.opponent)
@@ -324,6 +431,9 @@ function App() {
           </span>
           <span>
             <i className="legend-dot bye-dot" /> Bye
+          </span>
+          <span>
+            <i className="legend-swatch no-count-swatch" /> No count
           </span>
         </div>
       </section>
