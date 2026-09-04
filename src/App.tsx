@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState } from 'react'
 import scheduleJson from './data/schedule-2026.json'
+import { toggleSelection } from './toggle-selection.mjs'
 import type {
   Division,
   Matchup,
@@ -113,33 +114,17 @@ function App() {
   }
 
   function togglePreset(presetTeams: readonly string[]) {
-    setSelectedTeams((current) => {
-      const isSelected = presetTeams.every((team) => current.includes(team))
-
-      return isSelected
-        ? current.filter((team) => !presetTeams.includes(team))
-        : [...new Set([...current, ...presetTeams])]
-    })
-  }
-
-  function selectDivision(conference: string, division: Division) {
-    const divisionTeams = schedule.teams
-      .filter(
-        (team) =>
-          team.conference === conference && team.division === division,
-      )
-      .map((team) => team.abbreviation)
-
-    setSelectedTeams((current) => [
-      ...current.filter((team) => !divisionTeams.includes(team)),
-      ...divisionTeams,
-    ])
+    setSelectedTeams((current) => toggleSelection(current, presetTeams))
   }
 
   function renderDivision(conference: 'AFC' | 'NFC', division: Division) {
     const teams = schedule.teams.filter(
       (team) =>
         team.conference === conference && team.division === division,
+    )
+    const divisionTeams = teams.map((team) => team.abbreviation)
+    const isSelected = divisionTeams.every((team) =>
+      selectedTeams.includes(team),
     )
 
     return (
@@ -148,8 +133,9 @@ function App() {
           <button
             type="button"
             className="division-button"
-            onClick={() => selectDivision(conference, division)}
-            title={`Select every team in the ${conference} ${division}`}
+            onClick={() => togglePreset(divisionTeams)}
+            title={`${isSelected ? 'Deselect' : 'Select'} every team in the ${conference} ${division}`}
+            aria-pressed={isSelected}
           >
             {conference} {division}
           </button>
