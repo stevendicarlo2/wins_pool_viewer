@@ -150,7 +150,6 @@ function MatchupCell({
       <span className="venue-label">{venueLabel}</span>
       <strong>{matchup.opponent}</strong>
       <span className="opponent-name">{opponent?.name}</span>
-      {noCount && <span className="no-count-badge">No count</span>}
     </td>
   )
 }
@@ -172,6 +171,7 @@ function App() {
   const selectedTeamData = displayedTeams
     .map((code) => teamsByCode.get(code))
     .filter((team): team is Team => Boolean(team))
+    .sort((left, right) => left.name.localeCompare(right.name))
 
   const currentDate = getLocalDate()
   const visibleWeeks = showPastWeeks
@@ -294,6 +294,38 @@ function App() {
           </div>
         </div>
 
+        <div className="team-picker">
+          {(['AFC', 'NFC'] as const).map((conference) => {
+            const conferenceGroup = CONFERENCE_GROUPS.find(
+              (group) => group.label === conference,
+            )
+            if (!conferenceGroup) return null
+
+            const isActive = activeGroupId === conferenceGroup.id
+
+            return (
+              <div className="conference" key={conference}>
+                <h3>
+                  <button
+                    type="button"
+                    className={`conference-button${isActive ? ' selected' : ''}`}
+                    onClick={() => toggleGroup(conferenceGroup.id)}
+                    title={`${isActive ? 'Deactivate' : 'Activate'} the ${conference} group`}
+                    aria-pressed={isActive}
+                  >
+                    {conference}
+                  </button>
+                </h3>
+                <div className="division-grid">
+                  {DIVISION_ORDER.map((division) =>
+                    renderDivision(conference, division),
+                  )}
+                </div>
+              </div>
+            )
+          })}
+        </div>
+
         <div className="package-picker">
           <span>Packages</span>
           <div className="package-list">
@@ -328,19 +360,6 @@ function App() {
               )
             })}
           </div>
-        </div>
-
-        <div className="team-picker">
-          {(['AFC', 'NFC'] as const).map((conference) => (
-            <div className="conference" key={conference}>
-              <h3>{conference}</h3>
-              <div className="division-grid">
-                {DIVISION_ORDER.map((division) =>
-                  renderDivision(conference, division),
-                )}
-              </div>
-            </div>
-          ))}
         </div>
       </section>
 
