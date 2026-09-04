@@ -383,6 +383,10 @@ h2 {
   text-align: left;
 }
 
+.schedule-table tbody .team-column.active-group-member {
+  background: #f3e8bd;
+}
+
 .grid-team-code {
   display: block;
   margin-bottom: 0;

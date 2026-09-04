@@ -2,7 +2,6 @@ import { useEffect, useMemo, useState } from 'react'
 import scheduleJson from './data/schedule-2026.json'
 import {
   getDisplayedTeams,
-  isGroupSuppliedTeam,
   isNoCountMatchup,
   toggleActiveGroup,
   toggleManualTeam,
@@ -220,12 +219,9 @@ function App() {
           </button>
         </legend>
         {teams.map((team) => {
-          const isGroupSupplied = isGroupSuppliedTeam(
+          const isActiveGroupMember = activeGroupTeams.includes(
             team.abbreviation,
-            manualTeams,
-            activeGroupTeams,
           )
-
           const checkboxId = `team-${team.abbreviation}`
 
           return (
@@ -237,7 +233,7 @@ function App() {
                 onChange={() => toggleTeam(team.abbreviation)}
               />
               <span className="pin-slot">
-                {isGroupSupplied && (
+                {isActiveGroupMember && (
                   <span
                     className="group-pin"
                     role="img"
@@ -407,35 +403,44 @@ function App() {
                 </tr>
               </thead>
               <tbody>
-                {selectedTeamData.map((team) => (
-                  <tr key={team.abbreviation}>
-                    <th scope="row" className="team-column">
-                      <span className="grid-team-code">
-                        {team.abbreviation}
-                      </span>
-                      <span>{team.name}</span>
-                    </th>
-                    {visibleWeeks.map((week) => {
-                      const matchup = team.schedule[week.number - 1]
-                      return (
-                        <MatchupCell
-                          key={week.number}
-                          matchup={matchup}
-                          noCount={isNoCountMatchup(
-                            team.abbreviation,
-                            matchup.opponent,
-                            activeGroupTeams,
-                          )}
-                          opponent={
-                            matchup.opponent
-                              ? teamsByCode.get(matchup.opponent)
-                              : undefined
-                          }
-                        />
-                      )
-                    })}
-                  </tr>
-                ))}
+                {selectedTeamData.map((team) => {
+                  const isActiveGroupMember = activeGroupTeams.includes(
+                    team.abbreviation,
+                  )
+
+                  return (
+                    <tr key={team.abbreviation}>
+                      <th
+                        scope="row"
+                        className={`team-column${isActiveGroupMember ? ' active-group-member' : ''}`}
+                      >
+                        <span className="grid-team-code">
+                          {team.abbreviation}
+                        </span>
+                        <span>{team.name}</span>
+                      </th>
+                      {visibleWeeks.map((week) => {
+                        const matchup = team.schedule[week.number - 1]
+                        return (
+                          <MatchupCell
+                            key={week.number}
+                            matchup={matchup}
+                            noCount={isNoCountMatchup(
+                              team.abbreviation,
+                              matchup.opponent,
+                              activeGroupTeams,
+                            )}
+                            opponent={
+                              matchup.opponent
+                                ? teamsByCode.get(matchup.opponent)
+                                : undefined
+                            }
+                          />
+                        )
+                      })}
+                    </tr>
+                  )
+                })}
               </tbody>
             </table>
           </div>
