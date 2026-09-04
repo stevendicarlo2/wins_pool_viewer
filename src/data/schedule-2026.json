@@ -1,0 +1,3235 @@
+{
+  "season": 2026,
+  "source": "https://www.espn.com/nfl/schedulegrid",
+  "importedAt": "2026-09-04T16:36:35.231Z",
+  "weeks": [
+    {
+      "number": 1,
+      "label": "Week 1",
+      "endsOn": "2026-09-15"
+    },
+    {
+      "number": 2,
+      "label": "Week 2",
+      "endsOn": "2026-09-22"
+    },
+    {
+      "number": 3,
+      "label": "Week 3",
+      "endsOn": "2026-09-29"
+    },
+    {
+      "number": 4,
+      "label": "Week 4",
+      "endsOn": "2026-10-06"
+    },
+    {
+      "number": 5,
+      "label": "Week 5",
+      "endsOn": "2026-10-13"
+    },
+    {
+      "number": 6,
+      "label": "Week 6",
+      "endsOn": "2026-10-20"
+    },
+    {
+      "number": 7,
+      "label": "Week 7",
+      "endsOn": "2026-10-27"
+    },
+    {
+      "number": 8,
+      "label": "Week 8",
+      "endsOn": "2026-11-03"
+    },
+    {
+      "number": 9,
+      "label": "Week 9",
+      "endsOn": "2026-11-10"
+    },
+    {
+      "number": 10,
+      "label": "Week 10",
+      "endsOn": "2026-11-17"
+    },
+    {
+      "number": 11,
+      "label": "Week 11",
+      "endsOn": "2026-11-24"
+    },
+    {
+      "number": 12,
+      "label": "Week 12",
+      "endsOn": "2026-12-01"
+    },
+    {
+      "number": 13,
+      "label": "Week 13",
+      "endsOn": "2026-12-08"
+    },
+    {
+      "number": 14,
+      "label": "Week 14",
+      "endsOn": "2026-12-15"
+    },
+    {
+      "number": 15,
+      "label": "Week 15",
+      "endsOn": "2026-12-22"
+    },
+    {
+      "number": 16,
+      "label": "Week 16",
+      "endsOn": "2026-12-30"
+    },
+    {
+      "number": 17,
+      "label": "Week 17",
+      "endsOn": "2027-01-06"
+    },
+    {
+      "number": 18,
+      "label": "Week 18",
+      "endsOn": "2027-01-13"
+    }
+  ],
+  "teams": [
+    {
+      "abbreviation": "ARI",
+      "name": "Arizona Cardinals",
+      "conference": "NFC",
+      "division": "West",
+      "schedule": [
+        {
+          "week": 1,
+          "opponent": "LAC",
+          "location": "away"
+        },
+        {
+          "week": 2,
+          "opponent": "SEA",
+          "location": "home"
+        },
+        {
+          "week": 3,
+          "opponent": "SF",
+          "location": "away"
+        },
+        {
+          "week": 4,
+          "opponent": "NYG",
+          "location": "away"
+        },
+        {
+          "week": 5,
+          "opponent": "DET",
+          "location": "home"
+        },
+        {
+          "week": 6,
+          "opponent": "LAR",
+          "location": "away"
+        },
+        {
+          "week": 7,
+          "opponent": "DEN",
+          "location": "home"
+        },
+        {
+          "week": 8,
+          "opponent": "DAL",
+          "location": "away"
+        },
+        {
+          "week": 9,
+          "opponent": "SEA",
+          "location": "away"
+        },
+        {
+          "week": 10,
+          "opponent": "LAR",
+          "location": "home"
+        },
+        {
+          "week": 11,
+          "opponent": "KC",
+          "location": "away"
+        },
+        {
+          "week": 12,
+          "opponent": "WSH",
+          "location": "home"
+        },
+        {
+          "week": 13,
+          "opponent": "PHI",
+          "location": "home"
+        },
+        {
+          "week": 14,
+          "opponent": null,
+          "location": "bye"
+        },
+        {
+          "week": 15,
+          "opponent": "NYJ",
+          "location": "home"
+        },
+        {
+          "week": 16,
+          "opponent": "NO",
+          "location": "away"
+        },
+        {
+          "week": 17,
+          "opponent": "LV",
+          "location": "home"
+        },
+        {
+          "week": 18,
+          "opponent": "SF",
+          "location": "home"
+        }
+      ]
+    },
+    {
+      "abbreviation": "ATL",
+      "name": "Atlanta Falcons",
+      "conference": "NFC",
+      "division": "South",
+      "schedule": [
+        {
+          "week": 1,
+          "opponent": "PIT",
+          "location": "away"
+        },
+        {
+          "week": 2,
+          "opponent": "CAR",
+          "location": "home"
+        },
+        {
+          "week": 3,
+          "opponent": "GB",
+          "location": "away"
+        },
+        {
+          "week": 4,
+          "opponent": "NO",
+          "location": "away"
+        },
+        {
+          "week": 5,
+          "opponent": "BAL",
+          "location": "home"
+        },
+        {
+          "week": 6,
+          "opponent": "CHI",
+          "location": "home"
+        },
+        {
+          "week": 7,
+          "opponent": "SF",
+          "location": "home"
+        },
+        {
+          "week": 8,
+          "opponent": "TB",
+          "location": "away"
+        },
+        {
+          "week": 9,
+          "opponent": "CIN",
+          "location": "home"
+        },
+        {
+          "week": 10,
+          "opponent": "KC",
+          "location": "home"
+        },
+        {
+          "week": 11,
+          "opponent": null,
+          "location": "bye"
+        },
+        {
+          "week": 12,
+          "opponent": "MIN",
+          "location": "away"
+        },
+        {
+          "week": 13,
+          "opponent": "DET",
+          "location": "home"
+        },
+        {
+          "week": 14,
+          "opponent": "CLE",
+          "location": "away"
+        },
+        {
+          "week": 15,
+          "opponent": "WSH",
+          "location": "away"
+        },
+        {
+          "week": 16,
+          "opponent": "TB",
+          "location": "home"
+        },
+        {
+          "week": 17,
+          "opponent": "NO",
+          "location": "home"
+        },
+        {
+          "week": 18,
+          "opponent": "CAR",
+          "location": "away"
+        }
+      ]
+    },
+    {
+      "abbreviation": "BAL",
+      "name": "Baltimore Ravens",
+      "conference": "AFC",
+      "division": "North",
+      "schedule": [
+        {
+          "week": 1,
+          "opponent": "IND",
+          "location": "away"
+        },
+        {
+          "week": 2,
+          "opponent": "NO",
+          "location": "home"
+        },
+        {
+          "week": 3,
+          "opponent": "DAL",
+          "location": "away"
+        },
+        {
+          "week": 4,
+          "opponent": "TEN",
+          "location": "home"
+        },
+        {
+          "week": 5,
+          "opponent": "ATL",
+          "location": "away"
+        },
+        {
+          "week": 6,
+          "opponent": "CLE",
+          "location": "away"
+        },
+        {
+          "week": 7,
+          "opponent": "CIN",
+          "location": "home"
+        },
+        {
+          "week": 8,
+          "opponent": "BUF",
+          "location": "away"
+        },
+        {
+          "week": 9,
+          "opponent": "JAX",
+          "location": "home"
+        },
+        {
+          "week": 10,
+          "opponent": "LAC",
+          "location": "home"
+        },
+        {
+          "week": 11,
+          "opponent": "CAR",
+          "location": "away"
+        },
+        {
+          "week": 12,
+          "opponent": "HOU",
+          "location": "away"
+        },
+        {
+          "week": 13,
+          "opponent": null,
+          "location": "bye"
+        },
+        {
+          "week": 14,
+          "opponent": "TB",
+          "location": "home"
+        },
+        {
+          "week": 15,
+          "opponent": "PIT",
+          "location": "away"
+        },
+        {
+          "week": 16,
+          "opponent": "CLE",
+          "location": "home"
+        },
+        {
+          "week": 17,
+          "opponent": "CIN",
+          "location": "away"
+        },
+        {
+          "week": 18,
+          "opponent": "PIT",
+          "location": "home"
+        }
+      ]
+    },
+    {
+      "abbreviation": "BUF",
+      "name": "Buffalo Bills",
+      "conference": "AFC",
+      "division": "East",
+      "schedule": [
+        {
+          "week": 1,
+          "opponent": "HOU",
+          "location": "away"
+        },
+        {
+          "week": 2,
+          "opponent": "DET",
+          "location": "home"
+        },
+        {
+          "week": 3,
+          "opponent": "LAC",
+          "location": "home"
+        },
+        {
+          "week": 4,
+          "opponent": "NE",
+          "location": "home"
+        },
+        {
+          "week": 5,
+          "opponent": "LAR",
+          "location": "away"
+        },
+        {
+          "week": 6,
+          "opponent": "LV",
+          "location": "away"
+        },
+        {
+          "week": 7,
+          "opponent": null,
+          "location": "bye"
+        },
+        {
+          "week": 8,
+          "opponent": "BAL",
+          "location": "home"
+        },
+        {
+          "week": 9,
+          "opponent": "MIN",
+          "location": "away"
+        },
+        {
+          "week": 10,
+          "opponent": "NYJ",
+          "location": "away"
+        },
+        {
+          "week": 11,
+          "opponent": "MIA",
+          "location": "home"
+        },
+        {
+          "week": 12,
+          "opponent": "KC",
+          "location": "home"
+        },
+        {
+          "week": 13,
+          "opponent": "NE",
+          "location": "away"
+        },
+        {
+          "week": 14,
+          "opponent": "GB",
+          "location": "away"
+        },
+        {
+          "week": 15,
+          "opponent": "CHI",
+          "location": "home"
+        },
+        {
+          "week": 16,
+          "opponent": "DEN",
+          "location": "away"
+        },
+        {
+          "week": 17,
+          "opponent": "MIA",
+          "location": "away"
+        },
+        {
+          "week": 18,
+          "opponent": "NYJ",
+          "location": "home"
+        }
+      ]
+    },
+    {
+      "abbreviation": "CAR",
+      "name": "Carolina Panthers",
+      "conference": "NFC",
+      "division": "South",
+      "schedule": [
+        {
+          "week": 1,
+          "opponent": "CHI",
+          "location": "home"
+        },
+        {
+          "week": 2,
+          "opponent": "ATL",
+          "location": "away"
+        },
+        {
+          "week": 3,
+          "opponent": "CLE",
+          "location": "away"
+        },
+        {
+          "week": 4,
+          "opponent": "DET",
+          "location": "home"
+        },
+        {
+          "week": 5,
+          "opponent": null,
+          "location": "bye"
+        },
+        {
+          "week": 6,
+          "opponent": "PHI",
+          "location": "away"
+        },
+        {
+          "week": 7,
+          "opponent": "TB",
+          "location": "home"
+        },
+        {
+          "week": 8,
+          "opponent": "GB",
+          "location": "away"
+        },
+        {
+          "week": 9,
+          "opponent": "DEN",
+          "location": "home"
+        },
+        {
+          "week": 10,
+          "opponent": "NO",
+          "location": "away"
+        },
+        {
+          "week": 11,
+          "opponent": "BAL",
+          "location": "home"
+        },
+        {
+          "week": 12,
+          "opponent": "TB",
+          "location": "away"
+        },
+        {
+          "week": 13,
+          "opponent": "MIN",
+          "location": "away"
+        },
+        {
+          "week": 14,
+          "opponent": "NO",
+          "location": "home"
+        },
+        {
+          "week": 15,
+          "opponent": "CIN",
+          "location": "home"
+        },
+        {
+          "week": 16,
+          "opponent": "PIT",
+          "location": "away"
+        },
+        {
+          "week": 17,
+          "opponent": "SEA",
+          "location": "home"
+        },
+        {
+          "week": 18,
+          "opponent": "ATL",
+          "location": "home"
+        }
+      ]
+    },
+    {
+      "abbreviation": "CHI",
+      "name": "Chicago Bears",
+      "conference": "NFC",
+      "division": "North",
+      "schedule": [
+        {
+          "week": 1,
+          "opponent": "CAR",
+          "location": "away"
+        },
+        {
+          "week": 2,
+          "opponent": "MIN",
+          "location": "home"
+        },
+        {
+          "week": 3,
+          "opponent": "PHI",
+          "location": "home"
+        },
+        {
+          "week": 4,
+          "opponent": "NYJ",
+          "location": "home"
+        },
+        {
+          "week": 5,
+          "opponent": "GB",
+          "location": "away"
+        },
+        {
+          "week": 6,
+          "opponent": "ATL",
+          "location": "away"
+        },
+        {
+          "week": 7,
+          "opponent": "NE",
+          "location": "home"
+        },
+        {
+          "week": 8,
+          "opponent": "SEA",
+          "location": "away"
+        },
+        {
+          "week": 9,
+          "opponent": "TB",
+          "location": "home"
+        },
+        {
+          "week": 10,
+          "opponent": null,
+          "location": "bye"
+        },
+        {
+          "week": 11,
+          "opponent": "NO",
+          "location": "home"
+        },
+        {
+          "week": 12,
+          "opponent": "DET",
+          "location": "away"
+        },
+        {
+          "week": 13,
+          "opponent": "JAX",
+          "location": "home"
+        },
+        {
+          "week": 14,
+          "opponent": "MIA",
+          "location": "away"
+        },
+        {
+          "week": 15,
+          "opponent": "BUF",
+          "location": "away"
+        },
+        {
+          "week": 16,
+          "opponent": "GB",
+          "location": "home"
+        },
+        {
+          "week": 17,
+          "opponent": "DET",
+          "location": "home"
+        },
+        {
+          "week": 18,
+          "opponent": "MIN",
+          "location": "away"
+        }
+      ]
+    },
+    {
+      "abbreviation": "CIN",
+      "name": "Cincinnati Bengals",
+      "conference": "AFC",
+      "division": "North",
+      "schedule": [
+        {
+          "week": 1,
+          "opponent": "TB",
+          "location": "home"
+        },
+        {
+          "week": 2,
+          "opponent": "HOU",
+          "location": "away"
+        },
+        {
+          "week": 3,
+          "opponent": "PIT",
+          "location": "away"
+        },
+        {
+          "week": 4,
+          "opponent": "JAX",
+          "location": "home"
+        },
+        {
+          "week": 5,
+          "opponent": "MIA",
+          "location": "away"
+        },
+        {
+          "week": 6,
+          "opponent": null,
+          "location": "bye"
+        },
+        {
+          "week": 7,
+          "opponent": "BAL",
+          "location": "away"
+        },
+        {
+          "week": 8,
+          "opponent": "TEN",
+          "location": "home"
+        },
+        {
+          "week": 9,
+          "opponent": "ATL",
+          "location": "away"
+        },
+        {
+          "week": 10,
+          "opponent": "PIT",
+          "location": "home"
+        },
+        {
+          "week": 11,
+          "opponent": "WSH",
+          "location": "away"
+        },
+        {
+          "week": 12,
+          "opponent": "NO",
+          "location": "home"
+        },
+        {
+          "week": 13,
+          "opponent": "CLE",
+          "location": "away"
+        },
+        {
+          "week": 14,
+          "opponent": "KC",
+          "location": "home"
+        },
+        {
+          "week": 15,
+          "opponent": "CAR",
+          "location": "away"
+        },
+        {
+          "week": 16,
+          "opponent": "IND",
+          "location": "away"
+        },
+        {
+          "week": 17,
+          "opponent": "BAL",
+          "location": "home"
+        },
+        {
+          "week": 18,
+          "opponent": "CLE",
+          "location": "home"
+        }
+      ]
+    },
+    {
+      "abbreviation": "CLE",
+      "name": "Cleveland Browns",
+      "conference": "AFC",
+      "division": "North",
+      "schedule": [
+        {
+          "week": 1,
+          "opponent": "JAX",
+          "location": "away"
+        },
+        {
+          "week": 2,
+          "opponent": "TB",
+          "location": "away"
+        },
+        {
+          "week": 3,
+          "opponent": "CAR",
+          "location": "home"
+        },
+        {
+          "week": 4,
+          "opponent": "PIT",
+          "location": "home"
+        },
+        {
+          "week": 5,
+          "opponent": "NYJ",
+          "location": "away"
+        },
+        {
+          "week": 6,
+          "opponent": "BAL",
+          "location": "home"
+        },
+        {
+          "week": 7,
+          "opponent": "TEN",
+          "location": "away"
+        },
+        {
+          "week": 8,
+          "opponent": "PIT",
+          "location": "away"
+        },
+        {
+          "week": 9,
+          "opponent": "NO",
+          "location": "away"
+        },
+        {
+          "week": 10,
+          "opponent": "HOU",
+          "location": "home"
+        },
+        {
+          "week": 11,
+          "opponent": null,
+          "location": "bye"
+        },
+        {
+          "week": 12,
+          "opponent": "LV",
+          "location": "home"
+        },
+        {
+          "week": 13,
+          "opponent": "CIN",
+          "location": "home"
+        },
+        {
+          "week": 14,
+          "opponent": "ATL",
+          "location": "home"
+        },
+        {
+          "week": 15,
+          "opponent": "NYG",
+          "location": "away"
+        },
+        {
+          "week": 16,
+          "opponent": "BAL",
+          "location": "away"
+        },
+        {
+          "week": 17,
+          "opponent": "IND",
+          "location": "home"
+        },
+        {
+          "week": 18,
+          "opponent": "CIN",
+          "location": "away"
+        }
+      ]
+    },
+    {
+      "abbreviation": "DAL",
+      "name": "Dallas Cowboys",
+      "conference": "NFC",
+      "division": "East",
+      "schedule": [
+        {
+          "week": 1,
+          "opponent": "NYG",
+          "location": "away"
+        },
+        {
+          "week": 2,
+          "opponent": "WSH",
+          "location": "home"
+        },
+        {
+          "week": 3,
+          "opponent": "BAL",
+          "location": "home"
+        },
+        {
+          "week": 4,
+          "opponent": "HOU",
+          "location": "away"
+        },
+        {
+          "week": 5,
+          "opponent": "TB",
+          "location": "home"
+        },
+        {
+          "week": 6,
+          "opponent": "GB",
+          "location": "away"
+        },
+        {
+          "week": 7,
+          "opponent": "PHI",
+          "location": "away"
+        },
+        {
+          "week": 8,
+          "opponent": "ARI",
+          "location": "home"
+        },
+        {
+          "week": 9,
+          "opponent": "IND",
+          "location": "away"
+        },
+        {
+          "week": 10,
+          "opponent": "SF",
+          "location": "home"
+        },
+        {
+          "week": 11,
+          "opponent": "TEN",
+          "location": "home"
+        },
+        {
+          "week": 12,
+          "opponent": "PHI",
+          "location": "home"
+        },
+        {
+          "week": 13,
+          "opponent": "SEA",
+          "location": "away"
+        },
+        {
+          "week": 14,
+          "opponent": null,
+          "location": "bye"
+        },
+        {
+          "week": 15,
+          "opponent": "LAR",
+          "location": "away"
+        },
+        {
+          "week": 16,
+          "opponent": "JAX",
+          "location": "home"
+        },
+        {
+          "week": 17,
+          "opponent": "NYG",
+          "location": "home"
+        },
+        {
+          "week": 18,
+          "opponent": "WSH",
+          "location": "away"
+        }
+      ]
+    },
+    {
+      "abbreviation": "DEN",
+      "name": "Denver Broncos",
+      "conference": "AFC",
+      "division": "West",
+      "schedule": [
+        {
+          "week": 1,
+          "opponent": "KC",
+          "location": "away"
+        },
+        {
+          "week": 2,
+          "opponent": "JAX",
+          "location": "home"
+        },
+        {
+          "week": 3,
+          "opponent": "LAR",
+          "location": "home"
+        },
+        {
+          "week": 4,
+          "opponent": "SF",
+          "location": "away"
+        },
+        {
+          "week": 5,
+          "opponent": "LAC",
+          "location": "away"
+        },
+        {
+          "week": 6,
+          "opponent": "SEA",
+          "location": "home"
+        },
+        {
+          "week": 7,
+          "opponent": "ARI",
+          "location": "away"
+        },
+        {
+          "week": 8,
+          "opponent": "KC",
+          "location": "home"
+        },
+        {
+          "week": 9,
+          "opponent": "CAR",
+          "location": "away"
+        },
+        {
+          "week": 10,
+          "opponent": null,
+          "location": "bye"
+        },
+        {
+          "week": 11,
+          "opponent": "LV",
+          "location": "home"
+        },
+        {
+          "week": 12,
+          "opponent": "PIT",
+          "location": "away"
+        },
+        {
+          "week": 13,
+          "opponent": "MIA",
+          "location": "home"
+        },
+        {
+          "week": 14,
+          "opponent": "NYJ",
+          "location": "away"
+        },
+        {
+          "week": 15,
+          "opponent": "LV",
+          "location": "away"
+        },
+        {
+          "week": 16,
+          "opponent": "BUF",
+          "location": "home"
+        },
+        {
+          "week": 17,
+          "opponent": "NE",
+          "location": "away"
+        },
+        {
+          "week": 18,
+          "opponent": "LAC",
+          "location": "home"
+        }
+      ]
+    },
+    {
+      "abbreviation": "DET",
+      "name": "Detroit Lions",
+      "conference": "NFC",
+      "division": "North",
+      "schedule": [
+        {
+          "week": 1,
+          "opponent": "NO",
+          "location": "home"
+        },
+        {
+          "week": 2,
+          "opponent": "BUF",
+          "location": "away"
+        },
+        {
+          "week": 3,
+          "opponent": "NYJ",
+          "location": "home"
+        },
+        {
+          "week": 4,
+          "opponent": "CAR",
+          "location": "away"
+        },
+        {
+          "week": 5,
+          "opponent": "ARI",
+          "location": "away"
+        },
+        {
+          "week": 6,
+          "opponent": null,
+          "location": "bye"
+        },
+        {
+          "week": 7,
+          "opponent": "GB",
+          "location": "home"
+        },
+        {
+          "week": 8,
+          "opponent": "MIN",
+          "location": "home"
+        },
+        {
+          "week": 9,
+          "opponent": "MIA",
+          "location": "away"
+        },
+        {
+          "week": 10,
+          "opponent": "NE",
+          "location": "home"
+        },
+        {
+          "week": 11,
+          "opponent": "TB",
+          "location": "home"
+        },
+        {
+          "week": 12,
+          "opponent": "CHI",
+          "location": "home"
+        },
+        {
+          "week": 13,
+          "opponent": "ATL",
+          "location": "away"
+        },
+        {
+          "week": 14,
+          "opponent": "TEN",
+          "location": "home"
+        },
+        {
+          "week": 15,
+          "opponent": "MIN",
+          "location": "away"
+        },
+        {
+          "week": 16,
+          "opponent": "NYG",
+          "location": "home"
+        },
+        {
+          "week": 17,
+          "opponent": "CHI",
+          "location": "away"
+        },
+        {
+          "week": 18,
+          "opponent": "GB",
+          "location": "away"
+        }
+      ]
+    },
+    {
+      "abbreviation": "GB",
+      "name": "Green Bay Packers",
+      "conference": "NFC",
+      "division": "North",
+      "schedule": [
+        {
+          "week": 1,
+          "opponent": "MIN",
+          "location": "away"
+        },
+        {
+          "week": 2,
+          "opponent": "NYJ",
+          "location": "away"
+        },
+        {
+          "week": 3,
+          "opponent": "ATL",
+          "location": "home"
+        },
+        {
+          "week": 4,
+          "opponent": "TB",
+          "location": "away"
+        },
+        {
+          "week": 5,
+          "opponent": "CHI",
+          "location": "home"
+        },
+        {
+          "week": 6,
+          "opponent": "DAL",
+          "location": "home"
+        },
+        {
+          "week": 7,
+          "opponent": "DET",
+          "location": "away"
+        },
+        {
+          "week": 8,
+          "opponent": "CAR",
+          "location": "home"
+        },
+        {
+          "week": 9,
+          "opponent": "NE",
+          "location": "away"
+        },
+        {
+          "week": 10,
+          "opponent": "MIN",
+          "location": "home"
+        },
+        {
+          "week": 11,
+          "opponent": null,
+          "location": "bye"
+        },
+        {
+          "week": 12,
+          "opponent": "LAR",
+          "location": "away"
+        },
+        {
+          "week": 13,
+          "opponent": "NO",
+          "location": "away"
+        },
+        {
+          "week": 14,
+          "opponent": "BUF",
+          "location": "home"
+        },
+        {
+          "week": 15,
+          "opponent": "MIA",
+          "location": "home"
+        },
+        {
+          "week": 16,
+          "opponent": "CHI",
+          "location": "away"
+        },
+        {
+          "week": 17,
+          "opponent": "HOU",
+          "location": "home"
+        },
+        {
+          "week": 18,
+          "opponent": "DET",
+          "location": "home"
+        }
+      ]
+    },
+    {
+      "abbreviation": "HOU",
+      "name": "Houston Texans",
+      "conference": "AFC",
+      "division": "South",
+      "schedule": [
+        {
+          "week": 1,
+          "opponent": "BUF",
+          "location": "home"
+        },
+        {
+          "week": 2,
+          "opponent": "CIN",
+          "location": "home"
+        },
+        {
+          "week": 3,
+          "opponent": "IND",
+          "location": "away"
+        },
+        {
+          "week": 4,
+          "opponent": "DAL",
+          "location": "home"
+        },
+        {
+          "week": 5,
+          "opponent": "TEN",
+          "location": "away"
+        },
+        {
+          "week": 6,
+          "opponent": "JAX",
+          "location": "away"
+        },
+        {
+          "week": 7,
+          "opponent": "NYG",
+          "location": "home"
+        },
+        {
+          "week": 8,
+          "opponent": null,
+          "location": "bye"
+        },
+        {
+          "week": 9,
+          "opponent": "LAC",
+          "location": "away"
+        },
+        {
+          "week": 10,
+          "opponent": "CLE",
+          "location": "away"
+        },
+        {
+          "week": 11,
+          "opponent": "IND",
+          "location": "home"
+        },
+        {
+          "week": 12,
+          "opponent": "BAL",
+          "location": "home"
+        },
+        {
+          "week": 13,
+          "opponent": "PIT",
+          "location": "away"
+        },
+        {
+          "week": 14,
+          "opponent": "WSH",
+          "location": "away"
+        },
+        {
+          "week": 15,
+          "opponent": "JAX",
+          "location": "home"
+        },
+        {
+          "week": 16,
+          "opponent": "PHI",
+          "location": "away"
+        },
+        {
+          "week": 17,
+          "opponent": "GB",
+          "location": "away"
+        },
+        {
+          "week": 18,
+          "opponent": "TEN",
+          "location": "home"
+        }
+      ]
+    },
+    {
+      "abbreviation": "IND",
+      "name": "Indianapolis Colts",
+      "conference": "AFC",
+      "division": "South",
+      "schedule": [
+        {
+          "week": 1,
+          "opponent": "BAL",
+          "location": "home"
+        },
+        {
+          "week": 2,
+          "opponent": "KC",
+          "location": "away"
+        },
+        {
+          "week": 3,
+          "opponent": "HOU",
+          "location": "home"
+        },
+        {
+          "week": 4,
+          "opponent": "WSH",
+          "location": "away"
+        },
+        {
+          "week": 5,
+          "opponent": "PIT",
+          "location": "away"
+        },
+        {
+          "week": 6,
+          "opponent": "TEN",
+          "location": "home"
+        },
+        {
+          "week": 7,
+          "opponent": "MIN",
+          "location": "away"
+        },
+        {
+          "week": 8,
+          "opponent": "JAX",
+          "location": "away"
+        },
+        {
+          "week": 9,
+          "opponent": "DAL",
+          "location": "home"
+        },
+        {
+          "week": 10,
+          "opponent": "MIA",
+          "location": "home"
+        },
+        {
+          "week": 11,
+          "opponent": "HOU",
+          "location": "away"
+        },
+        {
+          "week": 12,
+          "opponent": "NYG",
+          "location": "home"
+        },
+        {
+          "week": 13,
+          "opponent": null,
+          "location": "bye"
+        },
+        {
+          "week": 14,
+          "opponent": "PHI",
+          "location": "away"
+        },
+        {
+          "week": 15,
+          "opponent": "TEN",
+          "location": "away"
+        },
+        {
+          "week": 16,
+          "opponent": "CIN",
+          "location": "home"
+        },
+        {
+          "week": 17,
+          "opponent": "CLE",
+          "location": "away"
+        },
+        {
+          "week": 18,
+          "opponent": "JAX",
+          "location": "home"
+        }
+      ]
+    },
+    {
+      "abbreviation": "JAX",
+      "name": "Jacksonville Jaguars",
+      "conference": "AFC",
+      "division": "South",
+      "schedule": [
+        {
+          "week": 1,
+          "opponent": "CLE",
+          "location": "home"
+        },
+        {
+          "week": 2,
+          "opponent": "DEN",
+          "location": "away"
+        },
+        {
+          "week": 3,
+          "opponent": "NE",
+          "location": "home"
+        },
+        {
+          "week": 4,
+          "opponent": "CIN",
+          "location": "away"
+        },
+        {
+          "week": 5,
+          "opponent": "PHI",
+          "location": "home"
+        },
+        {
+          "week": 6,
+          "opponent": "HOU",
+          "location": "home"
+        },
+        {
+          "week": 7,
+          "opponent": null,
+          "location": "bye"
+        },
+        {
+          "week": 8,
+          "opponent": "IND",
+          "location": "home"
+        },
+        {
+          "week": 9,
+          "opponent": "BAL",
+          "location": "away"
+        },
+        {
+          "week": 10,
+          "opponent": "TEN",
+          "location": "away"
+        },
+        {
+          "week": 11,
+          "opponent": "NYG",
+          "location": "away"
+        },
+        {
+          "week": 12,
+          "opponent": "TEN",
+          "location": "home"
+        },
+        {
+          "week": 13,
+          "opponent": "CHI",
+          "location": "away"
+        },
+        {
+          "week": 14,
+          "opponent": "PIT",
+          "location": "home"
+        },
+        {
+          "week": 15,
+          "opponent": "HOU",
+          "location": "away"
+        },
+        {
+          "week": 16,
+          "opponent": "DAL",
+          "location": "away"
+        },
+        {
+          "week": 17,
+          "opponent": "WSH",
+          "location": "home"
+        },
+        {
+          "week": 18,
+          "opponent": "IND",
+          "location": "away"
+        }
+      ]
+    },
+    {
+      "abbreviation": "KC",
+      "name": "Kansas City Chiefs",
+      "conference": "AFC",
+      "division": "West",
+      "schedule": [
+        {
+          "week": 1,
+          "opponent": "DEN",
+          "location": "home"
+        },
+        {
+          "week": 2,
+          "opponent": "IND",
+          "location": "home"
+        },
+        {
+          "week": 3,
+          "opponent": "MIA",
+          "location": "away"
+        },
+        {
+          "week": 4,
+          "opponent": "LV",
+          "location": "away"
+        },
+        {
+          "week": 5,
+          "opponent": null,
+          "location": "bye"
+        },
+        {
+          "week": 6,
+          "opponent": "LAC",
+          "location": "home"
+        },
+        {
+          "week": 7,
+          "opponent": "SEA",
+          "location": "away"
+        },
+        {
+          "week": 8,
+          "opponent": "DEN",
+          "location": "away"
+        },
+        {
+          "week": 9,
+          "opponent": "NYJ",
+          "location": "home"
+        },
+        {
+          "week": 10,
+          "opponent": "ATL",
+          "location": "away"
+        },
+        {
+          "week": 11,
+          "opponent": "ARI",
+          "location": "home"
+        },
+        {
+          "week": 12,
+          "opponent": "BUF",
+          "location": "away"
+        },
+        {
+          "week": 13,
+          "opponent": "LAR",
+          "location": "away"
+        },
+        {
+          "week": 14,
+          "opponent": "CIN",
+          "location": "away"
+        },
+        {
+          "week": 15,
+          "opponent": "NE",
+          "location": "home"
+        },
+        {
+          "week": 16,
+          "opponent": "SF",
+          "location": "home"
+        },
+        {
+          "week": 17,
+          "opponent": "LAC",
+          "location": "away"
+        },
+        {
+          "week": 18,
+          "opponent": "LV",
+          "location": "home"
+        }
+      ]
+    },
+    {
+      "abbreviation": "LV",
+      "name": "Las Vegas Raiders",
+      "conference": "AFC",
+      "division": "West",
+      "schedule": [
+        {
+          "week": 1,
+          "opponent": "MIA",
+          "location": "home"
+        },
+        {
+          "week": 2,
+          "opponent": "LAC",
+          "location": "away"
+        },
+        {
+          "week": 3,
+          "opponent": "NO",
+          "location": "away"
+        },
+        {
+          "week": 4,
+          "opponent": "KC",
+          "location": "home"
+        },
+        {
+          "week": 5,
+          "opponent": "NE",
+          "location": "away"
+        },
+        {
+          "week": 6,
+          "opponent": "BUF",
+          "location": "home"
+        },
+        {
+          "week": 7,
+          "opponent": "LAR",
+          "location": "home"
+        },
+        {
+          "week": 8,
+          "opponent": "NYJ",
+          "location": "away"
+        },
+        {
+          "week": 9,
+          "opponent": "SF",
+          "location": "away"
+        },
+        {
+          "week": 10,
+          "opponent": "SEA",
+          "location": "home"
+        },
+        {
+          "week": 11,
+          "opponent": "DEN",
+          "location": "away"
+        },
+        {
+          "week": 12,
+          "opponent": "CLE",
+          "location": "away"
+        },
+        {
+          "week": 13,
+          "opponent": null,
+          "location": "bye"
+        },
+        {
+          "week": 14,
+          "opponent": "LAC",
+          "location": "home"
+        },
+        {
+          "week": 15,
+          "opponent": "DEN",
+          "location": "home"
+        },
+        {
+          "week": 16,
+          "opponent": "TEN",
+          "location": "home"
+        },
+        {
+          "week": 17,
+          "opponent": "ARI",
+          "location": "away"
+        },
+        {
+          "week": 18,
+          "opponent": "KC",
+          "location": "away"
+        }
+      ]
+    },
+    {
+      "abbreviation": "LAR",
+      "name": "Los Angeles Rams",
+      "conference": "NFC",
+      "division": "West",
+      "schedule": [
+        {
+          "week": 1,
+          "opponent": "SF",
+          "location": "home"
+        },
+        {
+          "week": 2,
+          "opponent": "NYG",
+          "location": "home"
+        },
+        {
+          "week": 3,
+          "opponent": "DEN",
+          "location": "away"
+        },
+        {
+          "week": 4,
+          "opponent": "PHI",
+          "location": "away"
+        },
+        {
+          "week": 5,
+          "opponent": "BUF",
+          "location": "home"
+        },
+        {
+          "week": 6,
+          "opponent": "ARI",
+          "location": "home"
+        },
+        {
+          "week": 7,
+          "opponent": "LV",
+          "location": "away"
+        },
+        {
+          "week": 8,
+          "opponent": "LAC",
+          "location": "home"
+        },
+        {
+          "week": 9,
+          "opponent": "WSH",
+          "location": "away"
+        },
+        {
+          "week": 10,
+          "opponent": "ARI",
+          "location": "away"
+        },
+        {
+          "week": 11,
+          "opponent": null,
+          "location": "bye"
+        },
+        {
+          "week": 12,
+          "opponent": "GB",
+          "location": "home"
+        },
+        {
+          "week": 13,
+          "opponent": "KC",
+          "location": "home"
+        },
+        {
+          "week": 14,
+          "opponent": "SF",
+          "location": "away"
+        },
+        {
+          "week": 15,
+          "opponent": "DAL",
+          "location": "home"
+        },
+        {
+          "week": 16,
+          "opponent": "SEA",
+          "location": "away"
+        },
+        {
+          "week": 17,
+          "opponent": "TB",
+          "location": "away"
+        },
+        {
+          "week": 18,
+          "opponent": "SEA",
+          "location": "home"
+        }
+      ]
+    },
+    {
+      "abbreviation": "LAC",
+      "name": "Los Angeles Chargers",
+      "conference": "AFC",
+      "division": "West",
+      "schedule": [
+        {
+          "week": 1,
+          "opponent": "ARI",
+          "location": "home"
+        },
+        {
+          "week": 2,
+          "opponent": "LV",
+          "location": "home"
+        },
+        {
+          "week": 3,
+          "opponent": "BUF",
+          "location": "away"
+        },
+        {
+          "week": 4,
+          "opponent": "SEA",
+          "location": "away"
+        },
+        {
+          "week": 5,
+          "opponent": "DEN",
+          "location": "home"
+        },
+        {
+          "week": 6,
+          "opponent": "KC",
+          "location": "away"
+        },
+        {
+          "week": 7,
+          "opponent": null,
+          "location": "bye"
+        },
+        {
+          "week": 8,
+          "opponent": "LAR",
+          "location": "away"
+        },
+        {
+          "week": 9,
+          "opponent": "HOU",
+          "location": "home"
+        },
+        {
+          "week": 10,
+          "opponent": "BAL",
+          "location": "away"
+        },
+        {
+          "week": 11,
+          "opponent": "NYJ",
+          "location": "home"
+        },
+        {
+          "week": 12,
+          "opponent": "NE",
+          "location": "home"
+        },
+        {
+          "week": 13,
+          "opponent": "TB",
+          "location": "away"
+        },
+        {
+          "week": 14,
+          "opponent": "LV",
+          "location": "away"
+        },
+        {
+          "week": 15,
+          "opponent": "SF",
+          "location": "home"
+        },
+        {
+          "week": 16,
+          "opponent": "MIA",
+          "location": "away"
+        },
+        {
+          "week": 17,
+          "opponent": "KC",
+          "location": "home"
+        },
+        {
+          "week": 18,
+          "opponent": "DEN",
+          "location": "away"
+        }
+      ]
+    },
+    {
+      "abbreviation": "MIA",
+      "name": "Miami Dolphins",
+      "conference": "AFC",
+      "division": "East",
+      "schedule": [
+        {
+          "week": 1,
+          "opponent": "LV",
+          "location": "away"
+        },
+        {
+          "week": 2,
+          "opponent": "SF",
+          "location": "away"
+        },
+        {
+          "week": 3,
+          "opponent": "KC",
+          "location": "home"
+        },
+        {
+          "week": 4,
+          "opponent": "MIN",
+          "location": "away"
+        },
+        {
+          "week": 5,
+          "opponent": "CIN",
+          "location": "home"
+        },
+        {
+          "week": 6,
+          "opponent": null,
+          "location": "bye"
+        },
+        {
+          "week": 7,
+          "opponent": "NYJ",
+          "location": "away"
+        },
+        {
+          "week": 8,
+          "opponent": "NE",
+          "location": "home"
+        },
+        {
+          "week": 9,
+          "opponent": "DET",
+          "location": "home"
+        },
+        {
+          "week": 10,
+          "opponent": "IND",
+          "location": "away"
+        },
+        {
+          "week": 11,
+          "opponent": "BUF",
+          "location": "away"
+        },
+        {
+          "week": 12,
+          "opponent": "NYJ",
+          "location": "home"
+        },
+        {
+          "week": 13,
+          "opponent": "DEN",
+          "location": "away"
+        },
+        {
+          "week": 14,
+          "opponent": "CHI",
+          "location": "home"
+        },
+        {
+          "week": 15,
+          "opponent": "GB",
+          "location": "away"
+        },
+        {
+          "week": 16,
+          "opponent": "LAC",
+          "location": "home"
+        },
+        {
+          "week": 17,
+          "opponent": "BUF",
+          "location": "home"
+        },
+        {
+          "week": 18,
+          "opponent": "NE",
+          "location": "away"
+        }
+      ]
+    },
+    {
+      "abbreviation": "MIN",
+      "name": "Minnesota Vikings",
+      "conference": "NFC",
+      "division": "North",
+      "schedule": [
+        {
+          "week": 1,
+          "opponent": "GB",
+          "location": "home"
+        },
+        {
+          "week": 2,
+          "opponent": "CHI",
+          "location": "away"
+        },
+        {
+          "week": 3,
+          "opponent": "TB",
+          "location": "away"
+        },
+        {
+          "week": 4,
+          "opponent": "MIA",
+          "location": "home"
+        },
+        {
+          "week": 5,
+          "opponent": "NO",
+          "location": "away"
+        },
+        {
+          "week": 6,
+          "opponent": null,
+          "location": "bye"
+        },
+        {
+          "week": 7,
+          "opponent": "IND",
+          "location": "home"
+        },
+        {
+          "week": 8,
+          "opponent": "DET",
+          "location": "away"
+        },
+        {
+          "week": 9,
+          "opponent": "BUF",
+          "location": "home"
+        },
+        {
+          "week": 10,
+          "opponent": "GB",
+          "location": "away"
+        },
+        {
+          "week": 11,
+          "opponent": "SF",
+          "location": "away"
+        },
+        {
+          "week": 12,
+          "opponent": "ATL",
+          "location": "home"
+        },
+        {
+          "week": 13,
+          "opponent": "CAR",
+          "location": "home"
+        },
+        {
+          "week": 14,
+          "opponent": "NE",
+          "location": "away"
+        },
+        {
+          "week": 15,
+          "opponent": "DET",
+          "location": "home"
+        },
+        {
+          "week": 16,
+          "opponent": "WSH",
+          "location": "home"
+        },
+        {
+          "week": 17,
+          "opponent": "NYJ",
+          "location": "away"
+        },
+        {
+          "week": 18,
+          "opponent": "CHI",
+          "location": "home"
+        }
+      ]
+    },
+    {
+      "abbreviation": "NE",
+      "name": "New England Patriots",
+      "conference": "AFC",
+      "division": "East",
+      "schedule": [
+        {
+          "week": 1,
+          "opponent": "SEA",
+          "location": "away"
+        },
+        {
+          "week": 2,
+          "opponent": "PIT",
+          "location": "home"
+        },
+        {
+          "week": 3,
+          "opponent": "JAX",
+          "location": "away"
+        },
+        {
+          "week": 4,
+          "opponent": "BUF",
+          "location": "away"
+        },
+        {
+          "week": 5,
+          "opponent": "LV",
+          "location": "home"
+        },
+        {
+          "week": 6,
+          "opponent": "NYJ",
+          "location": "home"
+        },
+        {
+          "week": 7,
+          "opponent": "CHI",
+          "location": "away"
+        },
+        {
+          "week": 8,
+          "opponent": "MIA",
+          "location": "away"
+        },
+        {
+          "week": 9,
+          "opponent": "GB",
+          "location": "home"
+        },
+        {
+          "week": 10,
+          "opponent": "DET",
+          "location": "away"
+        },
+        {
+          "week": 11,
+          "opponent": null,
+          "location": "bye"
+        },
+        {
+          "week": 12,
+          "opponent": "LAC",
+          "location": "away"
+        },
+        {
+          "week": 13,
+          "opponent": "BUF",
+          "location": "home"
+        },
+        {
+          "week": 14,
+          "opponent": "MIN",
+          "location": "home"
+        },
+        {
+          "week": 15,
+          "opponent": "KC",
+          "location": "away"
+        },
+        {
+          "week": 16,
+          "opponent": "NYJ",
+          "location": "away"
+        },
+        {
+          "week": 17,
+          "opponent": "DEN",
+          "location": "home"
+        },
+        {
+          "week": 18,
+          "opponent": "MIA",
+          "location": "home"
+        }
+      ]
+    },
+    {
+      "abbreviation": "NO",
+      "name": "New Orleans Saints",
+      "conference": "NFC",
+      "division": "South",
+      "schedule": [
+        {
+          "week": 1,
+          "opponent": "DET",
+          "location": "away"
+        },
+        {
+          "week": 2,
+          "opponent": "BAL",
+          "location": "away"
+        },
+        {
+          "week": 3,
+          "opponent": "LV",
+          "location": "home"
+        },
+        {
+          "week": 4,
+          "opponent": "ATL",
+          "location": "home"
+        },
+        {
+          "week": 5,
+          "opponent": "MIN",
+          "location": "home"
+        },
+        {
+          "week": 6,
+          "opponent": "NYG",
+          "location": "away"
+        },
+        {
+          "week": 7,
+          "opponent": "PIT",
+          "location": "home"
+        },
+        {
+          "week": 8,
+          "opponent": null,
+          "location": "bye"
+        },
+        {
+          "week": 9,
+          "opponent": "CLE",
+          "location": "home"
+        },
+        {
+          "week": 10,
+          "opponent": "CAR",
+          "location": "home"
+        },
+        {
+          "week": 11,
+          "opponent": "CHI",
+          "location": "away"
+        },
+        {
+          "week": 12,
+          "opponent": "CIN",
+          "location": "away"
+        },
+        {
+          "week": 13,
+          "opponent": "GB",
+          "location": "home"
+        },
+        {
+          "week": 14,
+          "opponent": "CAR",
+          "location": "away"
+        },
+        {
+          "week": 15,
+          "opponent": "TB",
+          "location": "away"
+        },
+        {
+          "week": 16,
+          "opponent": "ARI",
+          "location": "home"
+        },
+        {
+          "week": 17,
+          "opponent": "ATL",
+          "location": "away"
+        },
+        {
+          "week": 18,
+          "opponent": "TB",
+          "location": "home"
+        }
+      ]
+    },
+    {
+      "abbreviation": "NYG",
+      "name": "New York Giants",
+      "conference": "NFC",
+      "division": "East",
+      "schedule": [
+        {
+          "week": 1,
+          "opponent": "DAL",
+          "location": "home"
+        },
+        {
+          "week": 2,
+          "opponent": "LAR",
+          "location": "away"
+        },
+        {
+          "week": 3,
+          "opponent": "TEN",
+          "location": "home"
+        },
+        {
+          "week": 4,
+          "opponent": "ARI",
+          "location": "home"
+        },
+        {
+          "week": 5,
+          "opponent": "WSH",
+          "location": "away"
+        },
+        {
+          "week": 6,
+          "opponent": "NO",
+          "location": "home"
+        },
+        {
+          "week": 7,
+          "opponent": "HOU",
+          "location": "away"
+        },
+        {
+          "week": 8,
+          "opponent": null,
+          "location": "bye"
+        },
+        {
+          "week": 9,
+          "opponent": "PHI",
+          "location": "away"
+        },
+        {
+          "week": 10,
+          "opponent": "WSH",
+          "location": "home"
+        },
+        {
+          "week": 11,
+          "opponent": "JAX",
+          "location": "home"
+        },
+        {
+          "week": 12,
+          "opponent": "IND",
+          "location": "away"
+        },
+        {
+          "week": 13,
+          "opponent": "SF",
+          "location": "home"
+        },
+        {
+          "week": 14,
+          "opponent": "SEA",
+          "location": "away"
+        },
+        {
+          "week": 15,
+          "opponent": "CLE",
+          "location": "home"
+        },
+        {
+          "week": 16,
+          "opponent": "DET",
+          "location": "away"
+        },
+        {
+          "week": 17,
+          "opponent": "DAL",
+          "location": "away"
+        },
+        {
+          "week": 18,
+          "opponent": "PHI",
+          "location": "home"
+        }
+      ]
+    },
+    {
+      "abbreviation": "NYJ",
+      "name": "New York Jets",
+      "conference": "AFC",
+      "division": "East",
+      "schedule": [
+        {
+          "week": 1,
+          "opponent": "TEN",
+          "location": "away"
+        },
+        {
+          "week": 2,
+          "opponent": "GB",
+          "location": "home"
+        },
+        {
+          "week": 3,
+          "opponent": "DET",
+          "location": "away"
+        },
+        {
+          "week": 4,
+          "opponent": "CHI",
+          "location": "away"
+        },
+        {
+          "week": 5,
+          "opponent": "CLE",
+          "location": "home"
+        },
+        {
+          "week": 6,
+          "opponent": "NE",
+          "location": "away"
+        },
+        {
+          "week": 7,
+          "opponent": "MIA",
+          "location": "home"
+        },
+        {
+          "week": 8,
+          "opponent": "LV",
+          "location": "home"
+        },
+        {
+          "week": 9,
+          "opponent": "KC",
+          "location": "away"
+        },
+        {
+          "week": 10,
+          "opponent": "BUF",
+          "location": "home"
+        },
+        {
+          "week": 11,
+          "opponent": "LAC",
+          "location": "away"
+        },
+        {
+          "week": 12,
+          "opponent": "MIA",
+          "location": "away"
+        },
+        {
+          "week": 13,
+          "opponent": null,
+          "location": "bye"
+        },
+        {
+          "week": 14,
+          "opponent": "DEN",
+          "location": "home"
+        },
+        {
+          "week": 15,
+          "opponent": "ARI",
+          "location": "away"
+        },
+        {
+          "week": 16,
+          "opponent": "NE",
+          "location": "home"
+        },
+        {
+          "week": 17,
+          "opponent": "MIN",
+          "location": "home"
+        },
+        {
+          "week": 18,
+          "opponent": "BUF",
+          "location": "away"
+        }
+      ]
+    },
+    {
+      "abbreviation": "PHI",
+      "name": "Philadelphia Eagles",
+      "conference": "NFC",
+      "division": "East",
+      "schedule": [
+        {
+          "week": 1,
+          "opponent": "WSH",
+          "location": "home"
+        },
+        {
+          "week": 2,
+          "opponent": "TEN",
+          "location": "away"
+        },
+        {
+          "week": 3,
+          "opponent": "CHI",
+          "location": "away"
+        },
+        {
+          "week": 4,
+          "opponent": "LAR",
+          "location": "home"
+        },
+        {
+          "week": 5,
+          "opponent": "JAX",
+          "location": "away"
+        },
+        {
+          "week": 6,
+          "opponent": "CAR",
+          "location": "home"
+        },
+        {
+          "week": 7,
+          "opponent": "DAL",
+          "location": "home"
+        },
+        {
+          "week": 8,
+          "opponent": "WSH",
+          "location": "away"
+        },
+        {
+          "week": 9,
+          "opponent": "NYG",
+          "location": "home"
+        },
+        {
+          "week": 10,
+          "opponent": null,
+          "location": "bye"
+        },
+        {
+          "week": 11,
+          "opponent": "PIT",
+          "location": "home"
+        },
+        {
+          "week": 12,
+          "opponent": "DAL",
+          "location": "away"
+        },
+        {
+          "week": 13,
+          "opponent": "ARI",
+          "location": "away"
+        },
+        {
+          "week": 14,
+          "opponent": "IND",
+          "location": "home"
+        },
+        {
+          "week": 15,
+          "opponent": "SEA",
+          "location": "home"
+        },
+        {
+          "week": 16,
+          "opponent": "HOU",
+          "location": "home"
+        },
+        {
+          "week": 17,
+          "opponent": "SF",
+          "location": "away"
+        },
+        {
+          "week": 18,
+          "opponent": "NYG",
+          "location": "away"
+        }
+      ]
+    },
+    {
+      "abbreviation": "PIT",
+      "name": "Pittsburgh Steelers",
+      "conference": "AFC",
+      "division": "North",
+      "schedule": [
+        {
+          "week": 1,
+          "opponent": "ATL",
+          "location": "home"
+        },
+        {
+          "week": 2,
+          "opponent": "NE",
+          "location": "away"
+        },
+        {
+          "week": 3,
+          "opponent": "CIN",
+          "location": "home"
+        },
+        {
+          "week": 4,
+          "opponent": "CLE",
+          "location": "away"
+        },
+        {
+          "week": 5,
+          "opponent": "IND",
+          "location": "home"
+        },
+        {
+          "week": 6,
+          "opponent": "TB",
+          "location": "away"
+        },
+        {
+          "week": 7,
+          "opponent": "NO",
+          "location": "away"
+        },
+        {
+          "week": 8,
+          "opponent": "CLE",
+          "location": "home"
+        },
+        {
+          "week": 9,
+          "opponent": null,
+          "location": "bye"
+        },
+        {
+          "week": 10,
+          "opponent": "CIN",
+          "location": "away"
+        },
+        {
+          "week": 11,
+          "opponent": "PHI",
+          "location": "away"
+        },
+        {
+          "week": 12,
+          "opponent": "DEN",
+          "location": "home"
+        },
+        {
+          "week": 13,
+          "opponent": "HOU",
+          "location": "home"
+        },
+        {
+          "week": 14,
+          "opponent": "JAX",
+          "location": "away"
+        },
+        {
+          "week": 15,
+          "opponent": "BAL",
+          "location": "home"
+        },
+        {
+          "week": 16,
+          "opponent": "CAR",
+          "location": "home"
+        },
+        {
+          "week": 17,
+          "opponent": "TEN",
+          "location": "away"
+        },
+        {
+          "week": 18,
+          "opponent": "BAL",
+          "location": "away"
+        }
+      ]
+    },
+    {
+      "abbreviation": "SF",
+      "name": "San Francisco 49ers",
+      "conference": "NFC",
+      "division": "West",
+      "schedule": [
+        {
+          "week": 1,
+          "opponent": "LAR",
+          "location": "away"
+        },
+        {
+          "week": 2,
+          "opponent": "MIA",
+          "location": "home"
+        },
+        {
+          "week": 3,
+          "opponent": "ARI",
+          "location": "home"
+        },
+        {
+          "week": 4,
+          "opponent": "DEN",
+          "location": "home"
+        },
+        {
+          "week": 5,
+          "opponent": "SEA",
+          "location": "away"
+        },
+        {
+          "week": 6,
+          "opponent": "WSH",
+          "location": "home"
+        },
+        {
+          "week": 7,
+          "opponent": "ATL",
+          "location": "away"
+        },
+        {
+          "week": 8,
+          "opponent": null,
+          "location": "bye"
+        },
+        {
+          "week": 9,
+          "opponent": "LV",
+          "location": "home"
+        },
+        {
+          "week": 10,
+          "opponent": "DAL",
+          "location": "away"
+        },
+        {
+          "week": 11,
+          "opponent": "MIN",
+          "location": "home"
+        },
+        {
+          "week": 12,
+          "opponent": "SEA",
+          "location": "home"
+        },
+        {
+          "week": 13,
+          "opponent": "NYG",
+          "location": "away"
+        },
+        {
+          "week": 14,
+          "opponent": "LAR",
+          "location": "home"
+        },
+        {
+          "week": 15,
+          "opponent": "LAC",
+          "location": "away"
+        },
+        {
+          "week": 16,
+          "opponent": "KC",
+          "location": "away"
+        },
+        {
+          "week": 17,
+          "opponent": "PHI",
+          "location": "home"
+        },
+        {
+          "week": 18,
+          "opponent": "ARI",
+          "location": "away"
+        }
+      ]
+    },
+    {
+      "abbreviation": "SEA",
+      "name": "Seattle Seahawks",
+      "conference": "NFC",
+      "division": "West",
+      "schedule": [
+        {
+          "week": 1,
+          "opponent": "NE",
+          "location": "home"
+        },
+        {
+          "week": 2,
+          "opponent": "ARI",
+          "location": "away"
+        },
+        {
+          "week": 3,
+          "opponent": "WSH",
+          "location": "away"
+        },
+        {
+          "week": 4,
+          "opponent": "LAC",
+          "location": "home"
+        },
+        {
+          "week": 5,
+          "opponent": "SF",
+          "location": "home"
+        },
+        {
+          "week": 6,
+          "opponent": "DEN",
+          "location": "away"
+        },
+        {
+          "week": 7,
+          "opponent": "KC",
+          "location": "home"
+        },
+        {
+          "week": 8,
+          "opponent": "CHI",
+          "location": "home"
+        },
+        {
+          "week": 9,
+          "opponent": "ARI",
+          "location": "home"
+        },
+        {
+          "week": 10,
+          "opponent": "LV",
+          "location": "away"
+        },
+        {
+          "week": 11,
+          "opponent": null,
+          "location": "bye"
+        },
+        {
+          "week": 12,
+          "opponent": "SF",
+          "location": "away"
+        },
+        {
+          "week": 13,
+          "opponent": "DAL",
+          "location": "home"
+        },
+        {
+          "week": 14,
+          "opponent": "NYG",
+          "location": "home"
+        },
+        {
+          "week": 15,
+          "opponent": "PHI",
+          "location": "away"
+        },
+        {
+          "week": 16,
+          "opponent": "LAR",
+          "location": "home"
+        },
+        {
+          "week": 17,
+          "opponent": "CAR",
+          "location": "away"
+        },
+        {
+          "week": 18,
+          "opponent": "LAR",
+          "location": "away"
+        }
+      ]
+    },
+    {
+      "abbreviation": "TB",
+      "name": "Tampa Bay Buccaneers",
+      "conference": "NFC",
+      "division": "South",
+      "schedule": [
+        {
+          "week": 1,
+          "opponent": "CIN",
+          "location": "away"
+        },
+        {
+          "week": 2,
+          "opponent": "CLE",
+          "location": "home"
+        },
+        {
+          "week": 3,
+          "opponent": "MIN",
+          "location": "home"
+        },
+        {
+          "week": 4,
+          "opponent": "GB",
+          "location": "home"
+        },
+        {
+          "week": 5,
+          "opponent": "DAL",
+          "location": "away"
+        },
+        {
+          "week": 6,
+          "opponent": "PIT",
+          "location": "home"
+        },
+        {
+          "week": 7,
+          "opponent": "CAR",
+          "location": "away"
+        },
+        {
+          "week": 8,
+          "opponent": "ATL",
+          "location": "home"
+        },
+        {
+          "week": 9,
+          "opponent": "CHI",
+          "location": "away"
+        },
+        {
+          "week": 10,
+          "opponent": null,
+          "location": "bye"
+        },
+        {
+          "week": 11,
+          "opponent": "DET",
+          "location": "away"
+        },
+        {
+          "week": 12,
+          "opponent": "CAR",
+          "location": "home"
+        },
+        {
+          "week": 13,
+          "opponent": "LAC",
+          "location": "home"
+        },
+        {
+          "week": 14,
+          "opponent": "BAL",
+          "location": "away"
+        },
+        {
+          "week": 15,
+          "opponent": "NO",
+          "location": "home"
+        },
+        {
+          "week": 16,
+          "opponent": "ATL",
+          "location": "away"
+        },
+        {
+          "week": 17,
+          "opponent": "LAR",
+          "location": "home"
+        },
+        {
+          "week": 18,
+          "opponent": "NO",
+          "location": "away"
+        }
+      ]
+    },
+    {
+      "abbreviation": "TEN",
+      "name": "Tennessee Titans",
+      "conference": "AFC",
+      "division": "South",
+      "schedule": [
+        {
+          "week": 1,
+          "opponent": "NYJ",
+          "location": "home"
+        },
+        {
+          "week": 2,
+          "opponent": "PHI",
+          "location": "home"
+        },
+        {
+          "week": 3,
+          "opponent": "NYG",
+          "location": "away"
+        },
+        {
+          "week": 4,
+          "opponent": "BAL",
+          "location": "away"
+        },
+        {
+          "week": 5,
+          "opponent": "HOU",
+          "location": "home"
+        },
+        {
+          "week": 6,
+          "opponent": "IND",
+          "location": "away"
+        },
+        {
+          "week": 7,
+          "opponent": "CLE",
+          "location": "home"
+        },
+        {
+          "week": 8,
+          "opponent": "CIN",
+          "location": "away"
+        },
+        {
+          "week": 9,
+          "opponent": null,
+          "location": "bye"
+        },
+        {
+          "week": 10,
+          "opponent": "JAX",
+          "location": "home"
+        },
+        {
+          "week": 11,
+          "opponent": "DAL",
+          "location": "away"
+        },
+        {
+          "week": 12,
+          "opponent": "JAX",
+          "location": "away"
+        },
+        {
+          "week": 13,
+          "opponent": "WSH",
+          "location": "home"
+        },
+        {
+          "week": 14,
+          "opponent": "DET",
+          "location": "away"
+        },
+        {
+          "week": 15,
+          "opponent": "IND",
+          "location": "home"
+        },
+        {
+          "week": 16,
+          "opponent": "LV",
+          "location": "away"
+        },
+        {
+          "week": 17,
+          "opponent": "PIT",
+          "location": "home"
+        },
+        {
+          "week": 18,
+          "opponent": "HOU",
+          "location": "away"
+        }
+      ]
+    },
+    {
+      "abbreviation": "WSH",
+      "name": "Washington Commanders",
+      "conference": "NFC",
+      "division": "East",
+      "schedule": [
+        {
+          "week": 1,
+          "opponent": "PHI",
+          "location": "away"
+        },
+        {
+          "week": 2,
+          "opponent": "DAL",
+          "location": "away"
+        },
+        {
+          "week": 3,
+          "opponent": "SEA",
+          "location": "home"
+        },
+        {
+          "week": 4,
+          "opponent": "IND",
+          "location": "home"
+        },
+        {
+          "week": 5,
+          "opponent": "NYG",
+          "location": "home"
+        },
+        {
+          "week": 6,
+          "opponent": "SF",
+          "location": "away"
+        },
+        {
+          "week": 7,
+          "opponent": null,
+          "location": "bye"
+        },
+        {
+          "week": 8,
+          "opponent": "PHI",
+          "location": "home"
+        },
+        {
+          "week": 9,
+          "opponent": "LAR",
+          "location": "home"
+        },
+        {
+          "week": 10,
+          "opponent": "NYG",
+          "location": "away"
+        },
+        {
+          "week": 11,
+          "opponent": "CIN",
+          "location": "home"
+        },
+        {
+          "week": 12,
+          "opponent": "ARI",
+          "location": "away"
+        },
+        {
+          "week": 13,
+          "opponent": "TEN",
+          "location": "away"
+        },
+        {
+          "week": 14,
+          "opponent": "HOU",
+          "location": "home"
+        },
+        {
+          "week": 15,
+          "opponent": "ATL",
+          "location": "home"
+        },
+        {
+          "week": 16,
+          "opponent": "MIN",
+          "location": "away"
+        },
+        {
+          "week": 17,
+          "opponent": "JAX",
+          "location": "away"
+        },
+        {
+          "week": 18,
+          "opponent": "DAL",
+          "location": "home"
+        }
+      ]
+    }
+  ]
+}
