@@ -1,6 +1,9 @@
 import { useEffect, useMemo, useState } from 'react'
 import scheduleJson from './data/schedule-2026.json'
 import PoolRostersSection from './PoolRosters'
+import TeamOption from './TeamOption'
+import GroupOption from './GroupOption'
+import FavoriteButton from './FavoriteButton'
 import { poolDataSource, usePoolRosters } from './pool'
 import { buildPoolGroups, isPoolGroupId } from './pool-groups'
 import {
@@ -21,6 +24,7 @@ import type {
 const schedule = scheduleJson as ScheduleSnapshot
 const LEGACY_SELECTED_TEAMS_KEY = 'nfl-schedule-viewer:selected-teams'
 const MANUAL_TEAMS_KEY = 'nfl-schedule-viewer:manual-teams'
+const FAVORITES_KEY = 'nfl-schedule-viewer:favorites'
 const ACTIVE_GROUP_KEY = 'nfl-schedule-viewer:active-group'
 const DIVISION_ORDER: Division[] = ['East', 'North', 'South', 'West']
 const TEAM_PACKAGES = [
@@ -120,6 +124,26 @@ function loadManualTeams() {
   )
 }
 
+function loadFavorites() {
+  try {
+    const parsedValue = JSON.parse(localStorage.getItem(FAVORITES_KEY) ?? '[]')
+    if (!Array.isArray(parsedValue)) return []
+
+    const validTeams = new Set(schedule.teams.map((team) => team.abbreviation))
+    return [
+      ...new Set(
+        parsedValue.filter(
+          (id): id is string =>
+            typeof id === 'string' &&
+            (validTeams.has(id) || GROUPS_BY_ID.has(id)),
+        ),
+      ),
+    ]
+  } catch {
+    return []
+  }
+}
+
 function loadActiveGroupId() {
   try {
     const value = JSON.parse(localStorage.getItem(ACTIVE_GROUP_KEY) ?? 'null')
@@ -171,6 +195,7 @@ function MatchupCell({
 
 function App() {
   const [manualTeams, setManualTeams] = useState<string[]>(loadManualTeams)
+  const [favorites, setFavorites] = useState<string[]>(loadFavorites)
   const [activeGroupId, setActiveGroupId] = useState<string | null>(
     loadActiveGroupId,
   )
@@ -206,6 +231,10 @@ function App() {
   }, [manualTeams])
 
   useEffect(() => {
+    localStorage.setItem(FAVORITES_KEY, JSON.stringify(favorites))
+  }, [favorites])
+
+  useEffect(() => {
     localStorage.setItem(ACTIVE_GROUP_KEY, JSON.stringify(activeGroupId))
   }, [activeGroupId])
 
@@ -222,6 +251,10 @@ function App() {
 
   function toggleTeam(abbreviation: string) {
     setManualTeams((current) => toggleManualTeam(current, abbreviation))
+  }
+
+  function toggleFavorite(favoriteId: string) {
+    setFavorites((current) => toggleManualTeam(current, favoriteId))
   }
 
   function toggleGroup(groupId: string) {
@@ -242,7 +275,7 @@ function App() {
 
     return (
       <fieldset className="division-group" key={`${conference}-${division}`}>
-        <legend>
+        <legend className="division-legend">
           <button
             type="button"
             className={`division-button${isActive ? ' selected' : ''}`}
@@ -252,40 +285,25 @@ function App() {
           >
             {conference} {division}
           </button>
+          <FavoriteButton
+            name={divisionGroup.label}
+            isFavorite={favorites.includes(divisionGroup.id)}
+            onToggle={() => toggleFavorite(divisionGroup.id)}
+          />
         </legend>
-        {teams.map((team) => {
-          const isActiveGroupMember = activeGroupTeams.includes(
-            team.abbreviation,
-          )
-          const checkboxId = `team-${team.abbreviation}`
-
-          return (
-            <label className="team-option" key={team.abbreviation}>
-              <input
-                id={checkboxId}
-                type="checkbox"
-                checked={manualTeams.includes(team.abbreviation)}
-                onChange={() => toggleTeam(team.abbreviation)}
-              />
-              <span className="pin-slot">
-                {isActiveGroupMember && (
-                  <span
-                    className="group-pin"
-                    role="img"
-                    aria-label="Included by active group"
-                    title="Included by active group"
-                  >
-                    📌
-                  </span>
-                )}
-              </span>
-              <span className="team-option-label">
-                <span className="team-code">{team.abbreviation}</span>
-                <span>{team.name}</span>
-              </span>
-            </label>
-          )
-        })}
+        {teams.map((team) => (
+          <TeamOption
+            key={team.abbreviation}
+            id={`team-${team.abbreviation}`}
+            code={team.abbreviation}
+            name={team.name}
+            checked={manualTeams.includes(team.abbreviation)}
+            isPinned={activeGroupTeams.includes(team.abbreviation)}
+            isFavorite={favorites.includes(team.abbreviation)}
+            onToggle={() => toggleTeam(team.abbreviation)}
+            onToggleFavorite={() => toggleFavorite(team.abbreviation)}
+          />
+        ))}
       </fieldset>
     )
   }
@@ -295,7 +313,6 @@ function App() {
       <section className="controls-card" aria-labelledby="team-picker-title">
         <div className="controls-heading">
           <div>
-            <span className="step-number">01</span>
             <h2 id="team-picker-title">Choose teams</h2>
           </div>
           <div className="selection-actions">
@@ -360,34 +377,27 @@ function App() {
         <div className="package-picker">
           <span>Packages</span>
           <div className="package-list">
-            {CONFERENCE_GROUPS.map((group) => {
+            {[...CONFERENCE_GROUPS, ...PACKAGE_GROUPS].map((group) => {
               const isActive = activeGroupId === group.id
+              const kindClass =
+                group.kind === 'conference' ? ' conference-preset' : ''
 
               return (
-                <button
-                  type="button"
-                  className={`package-button conference-preset${isActive ? ' selected' : ''}`}
-                  key={group.id}
-                  onClick={() => toggleGroup(group.id)}
-                  aria-pressed={isActive}
-                >
-                  {group.label}
-                </button>
-              )
-            })}
-            {PACKAGE_GROUPS.map((group) => {
-              const isActive = activeGroupId === group.id
-
-              return (
-                <button
-                  type="button"
-                  className={`package-button${isActive ? ' selected' : ''}`}
-                  key={group.id}
-                  onClick={() => toggleGroup(group.id)}
-                  aria-pressed={isActive}
-                >
-                  {group.label}
-                </button>
+                <span className="package-item" key={group.id}>
+                  <button
+                    type="button"
+                    className={`package-button${kindClass}${isActive ? ' selected' : ''}`}
+                    onClick={() => toggleGroup(group.id)}
+                    aria-pressed={isActive}
+                  >
+                    {group.label}
+                  </button>
+                  <FavoriteButton
+                    name={group.label}
+                    isFavorite={favorites.includes(group.id)}
+                    onToggle={() => toggleFavorite(group.id)}
+                  />
+                </span>
               )
             })}
           </div>
@@ -405,12 +415,13 @@ function App() {
         onRefresh={pool.refresh}
         onToggleTeam={toggleTeam}
         onToggleGroup={toggleGroup}
+        favorites={favorites}
+        onToggleFavorite={toggleFavorite}
       />
 
       <section className="schedule-section" aria-labelledby="schedule-title">
         <div className="schedule-heading">
           <div>
-            <span className="step-number">03</span>
             <h2 id="schedule-title">Compare schedules</h2>
           </div>
           <label className="past-toggle">
@@ -462,10 +473,19 @@ function App() {
                         scope="row"
                         className={`team-column${isActiveGroupMember ? ' active-group-member' : ''}`}
                       >
-                        <span className="grid-team-code">
-                          {team.abbreviation}
+                        <span className="grid-team-heading">
+                          <FavoriteButton
+                            name={team.name}
+                            isFavorite={favorites.includes(team.abbreviation)}
+                            onToggle={() => toggleFavorite(team.abbreviation)}
+                          />
+                          <span>
+                            <span className="grid-team-code">
+                              {team.abbreviation}
+                            </span>
+                            <span>{team.name}</span>
+                          </span>
                         </span>
-                        <span>{team.name}</span>
                       </th>
                       {visibleWeeks.map((week) => {
                         const matchup = team.schedule[week.number - 1]
@@ -508,6 +528,66 @@ function App() {
             <i className="legend-swatch no-count-swatch" /> No count
           </span>
         </div>
+      </section>
+
+      <section className="favorites-section" aria-labelledby="favorites-title">
+        <div className="controls-heading">
+          <div>
+            <h2 id="favorites-title">Favorites</h2>
+          </div>
+          <div className="selection-actions">
+            <button
+              type="button"
+              className="text-button"
+              onClick={() => setFavorites([])}
+              disabled={favorites.length === 0}
+            >
+              Clear
+            </button>
+          </div>
+        </div>
+        {favorites.length === 0 ? (
+          <p className="favorites-empty">
+            Click ☆ next to any team, division, or package to save it here.
+          </p>
+        ) : (
+          <div className="favorites-list">
+            {favorites.map((favoriteId) => {
+              const team = teamsByCode.get(favoriteId)
+              if (team) {
+                return (
+                  <TeamOption
+                    key={favoriteId}
+                    id={`favorite-${favoriteId}`}
+                    code={team.abbreviation}
+                    name={team.name}
+                    checked={manualTeams.includes(team.abbreviation)}
+                    isPinned={activeGroupTeams.includes(team.abbreviation)}
+                    isFavorite
+                    onToggle={() => toggleTeam(team.abbreviation)}
+                    onToggleFavorite={() => toggleFavorite(favoriteId)}
+                  />
+                )
+              }
+
+              const group = GROUPS_BY_ID.get(favoriteId)
+              if (!group) return null
+
+              return (
+                <GroupOption
+                  key={favoriteId}
+                  id={`favorite-${favoriteId}`}
+                  label={group.label}
+                  checked={activeGroupId === group.id}
+                  isFavorite
+                  onToggle={() => toggleGroup(group.id)}
+                  onToggleFavorite={() => toggleFavorite(favoriteId)}
+                  title={group.teams.join(', ')}
+                />
+              )
+            })}
+          </div>
+        )}
       </section>
 
       <footer>
