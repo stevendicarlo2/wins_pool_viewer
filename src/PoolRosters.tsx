@@ -1,21 +1,29 @@
 import type { PoolEntry, PoolRosters } from './pool'
 import { AVAILABLE_GROUP_ID, getOwnerGroupId } from './pool-groups'
+import TeamOption from './TeamOption'
+import GroupOption from './GroupOption'
 
 export interface SelectableTeamGroup {
   id: string
 }
 
-interface PoolRostersSectionProps {
-  rosters: PoolRosters | null
-  isLoading: boolean
-  error: string | null
+interface EntrySelectionProps {
   manualTeams: readonly string[]
   activeGroupId: string | null
   activeGroupTeams: readonly string[]
+  /** Favorited team codes and group ids. */
+  favorites: readonly string[]
   findTeamGroup: (teams: readonly string[]) => SelectableTeamGroup | null
-  onRefresh: () => void
   onToggleTeam: (team: string) => void
   onToggleGroup: (groupId: string) => void
+  onToggleFavorite: (id: string) => void
+}
+
+interface PoolRostersSectionProps extends EntrySelectionProps {
+  rosters: PoolRosters | null
+  isLoading: boolean
+  error: string | null
+  onRefresh: () => void
 }
 
 function formatStat(value: number) {
@@ -45,18 +53,14 @@ function EntryOption({
   manualTeams,
   activeGroupId,
   activeGroupTeams,
+  favorites,
   findTeamGroup,
   onToggleTeam,
   onToggleGroup,
-}: {
+  onToggleFavorite,
+}: EntrySelectionProps & {
   id: string
   entry: PoolEntry
-  manualTeams: readonly string[]
-  activeGroupId: string | null
-  activeGroupTeams: readonly string[]
-  findTeamGroup: (teams: readonly string[]) => SelectableTeamGroup | null
-  onToggleTeam: (team: string) => void
-  onToggleGroup: (groupId: string) => void
 }) {
   const stats = (
     <span className="pool-option-stats">{formatRecord(entry)}</span>
@@ -66,55 +70,41 @@ function EntryOption({
     const [team] = entry.teams
 
     return (
-      <label className="team-option pool-option">
-        <input
-          id={id}
-          type="checkbox"
-          checked={manualTeams.includes(team)}
-          onChange={() => onToggleTeam(team)}
-        />
-        <span className="pin-slot">
-          {activeGroupTeams.includes(team) && (
-            <span
-              className="group-pin"
-              role="img"
-              aria-label="Included by active group"
-              title="Included by active group"
-            >
-              📌
-            </span>
-          )}
-        </span>
-        <span className="team-option-label">
-          <span className="team-code">{team}</span>
-          <span>{entry.label}</span>
-          {stats}
-        </span>
-      </label>
+      <TeamOption
+        className="pool-option"
+        id={id}
+        code={team}
+        name={entry.label}
+        checked={manualTeams.includes(team)}
+        isPinned={activeGroupTeams.includes(team)}
+        isFavorite={favorites.includes(team)}
+        onToggle={() => onToggleTeam(team)}
+        onToggleFavorite={() => onToggleFavorite(team)}
+      >
+        {stats}
+      </TeamOption>
     )
   }
 
   const group = findTeamGroup(entry.teams)
-  const isActive = group !== null && activeGroupId === group.id
 
   return (
-    <label
-      className="team-option pool-option"
-      title={group ? entry.teams.join(', ') : 'This entry does not match a known group'}
+    <GroupOption
+      className="pool-option"
+      id={id}
+      label={entry.label}
+      checked={group !== null && activeGroupId === group.id}
+      isFavorite={group !== null && favorites.includes(group.id)}
+      onToggle={group ? () => onToggleGroup(group.id) : undefined}
+      onToggleFavorite={group ? () => onToggleFavorite(group.id) : undefined}
+      title={
+        group
+          ? entry.teams.join(', ')
+          : 'This entry does not match a known group'
+      }
     >
-      <input
-        id={id}
-        type="checkbox"
-        checked={isActive}
-        disabled={!group}
-        onChange={() => group && onToggleGroup(group.id)}
-      />
-      <span className="pin-slot" />
-      <span className="team-option-label">
-        <span className="team-code pool-option-group">{entry.label}</span>
-        {stats}
-      </span>
-    </label>
+      {stats}
+    </GroupOption>
   )
 }
 
@@ -124,22 +114,15 @@ function RosterGroup({
   meta,
   groupId,
   entries,
-  activeGroupId,
-  ...optionProps
-}: {
+  ...selectionProps
+}: EntrySelectionProps & {
   idPrefix: string
   title: string
   meta: string
   groupId: string
   entries: PoolEntry[]
-  activeGroupId: string | null
-  manualTeams: readonly string[]
-  activeGroupTeams: readonly string[]
-  findTeamGroup: (teams: readonly string[]) => SelectableTeamGroup | null
-  onToggleTeam: (team: string) => void
-  onToggleGroup: (groupId: string) => void
 }) {
-  const isActive = activeGroupId === groupId
+  const isActive = selectionProps.activeGroupId === groupId
   const hasTeams = entries.some((entry) => entry.teams.length > 0)
 
   return (
@@ -148,7 +131,7 @@ function RosterGroup({
         <button
           type="button"
           className={`division-button${isActive ? ' selected' : ''}`}
-          onClick={() => optionProps.onToggleGroup(groupId)}
+          onClick={() => selectionProps.onToggleGroup(groupId)}
           disabled={!hasTeams}
           title={`${isActive ? 'Deactivate' : 'Activate'} ${title}`}
           aria-pressed={isActive}
@@ -165,8 +148,7 @@ function RosterGroup({
             key={`${entry.label}-${index}`}
             id={`${idPrefix}-${index}`}
             entry={entry}
-            activeGroupId={activeGroupId}
-            {...optionProps}
+            {...selectionProps}
           />
         ))
       )}
@@ -185,7 +167,6 @@ export default function PoolRostersSection({
     <section className="pool-section" aria-labelledby="pool-title">
       <div className="controls-heading">
         <div>
-          <span className="step-number">02</span>
           <h2 id="pool-title">Pool rosters</h2>
         </div>
         <div className="selection-actions">
