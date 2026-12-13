@@ -1,5 +1,8 @@
 import { useEffect, useMemo, useState } from 'react'
 import scheduleJson from './data/schedule-2026.json'
+import PoolRostersSection from './PoolRosters'
+import { poolDataSource, usePoolRosters } from './pool'
+import { buildPoolGroups, isPoolGroupId } from './pool-groups'
 import {
   getDisplayedTeams,
   isNoCountMatchup,
@@ -75,6 +78,16 @@ const TEAM_GROUPS = [
 ]
 const GROUPS_BY_ID = new Map(TEAM_GROUPS.map((group) => [group.id, group]))
 
+function findTeamGroup(teams: readonly string[]) {
+  return (
+    TEAM_GROUPS.find(
+      (group) =>
+        group.teams.length === teams.length &&
+        teams.every((team) => group.teams.includes(team)),
+    ) ?? null
+  )
+}
+
 function getLocalDate() {
   const now = new Date()
   const offset = now.getTimezoneOffset() * 60_000
@@ -110,7 +123,10 @@ function loadManualTeams() {
 function loadActiveGroupId() {
   try {
     const value = JSON.parse(localStorage.getItem(ACTIVE_GROUP_KEY) ?? 'null')
-    return typeof value === 'string' && GROUPS_BY_ID.has(value) ? value : null
+    return typeof value === 'string' &&
+      (GROUPS_BY_ID.has(value) || isPoolGroupId(value))
+      ? value
+      : null
   } catch {
     return null
   }
@@ -159,13 +175,21 @@ function App() {
     loadActiveGroupId,
   )
   const [showPastWeeks, setShowPastWeeks] = useState(false)
+  const pool = usePoolRosters(poolDataSource)
 
   const teamsByCode = useMemo(
     () => new Map(schedule.teams.map((team) => [team.abbreviation, team])),
     [],
   )
+  const groupTeamsById = useMemo(() => {
+    const poolGroups = pool.rosters ? buildPoolGroups(pool.rosters) : []
+    return new Map<string, readonly string[]>([
+      ...TEAM_GROUPS.map((group) => [group.id, group.teams] as const),
+      ...poolGroups.map((group) => [group.id, group.teams] as const),
+    ])
+  }, [pool.rosters])
 
-  const activeGroupTeams = GROUPS_BY_ID.get(activeGroupId ?? '')?.teams ?? []
+  const activeGroupTeams = groupTeamsById.get(activeGroupId ?? '') ?? []
   const displayedTeams = getDisplayedTeams(manualTeams, activeGroupTeams)
   const selectedTeamData = displayedTeams
     .map((code) => teamsByCode.get(code))
@@ -184,6 +208,17 @@ function App() {
   useEffect(() => {
     localStorage.setItem(ACTIVE_GROUP_KEY, JSON.stringify(activeGroupId))
   }, [activeGroupId])
+
+  useEffect(() => {
+    if (
+      pool.rosters &&
+      activeGroupId &&
+      isPoolGroupId(activeGroupId) &&
+      !groupTeamsById.has(activeGroupId)
+    ) {
+      setActiveGroupId(null)
+    }
+  }, [pool.rosters, activeGroupId, groupTeamsById])
 
   function toggleTeam(abbreviation: string) {
     setManualTeams((current) => toggleManualTeam(current, abbreviation))
@@ -225,7 +260,7 @@ function App() {
           const checkboxId = `team-${team.abbreviation}`
 
           return (
-            <div className="team-option" key={team.abbreviation}>
+            <label className="team-option" key={team.abbreviation}>
               <input
                 id={checkboxId}
                 type="checkbox"
@@ -244,11 +279,11 @@ function App() {
                   </span>
                 )}
               </span>
-              <label className="team-option-label" htmlFor={checkboxId}>
+              <span className="team-option-label">
                 <span className="team-code">{team.abbreviation}</span>
                 <span>{team.name}</span>
-              </label>
-            </div>
+              </span>
+            </label>
           )
         })}
       </fieldset>
@@ -359,10 +394,23 @@ function App() {
         </div>
       </section>
 
+      <PoolRostersSection
+        rosters={pool.rosters}
+        isLoading={pool.isLoading}
+        error={pool.error}
+        manualTeams={manualTeams}
+        activeGroupId={activeGroupId}
+        activeGroupTeams={activeGroupTeams}
+        findTeamGroup={findTeamGroup}
+        onRefresh={pool.refresh}
+        onToggleTeam={toggleTeam}
+        onToggleGroup={toggleGroup}
+      />
+
       <section className="schedule-section" aria-labelledby="schedule-title">
         <div className="schedule-heading">
           <div>
-            <span className="step-number">02</span>
+            <span className="step-number">03</span>
             <h2 id="schedule-title">Compare schedules</h2>
           </div>
           <label className="past-toggle">

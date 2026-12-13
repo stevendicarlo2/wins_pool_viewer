@@ -54,6 +54,7 @@ p {
 }
 
 .controls-card,
+.pool-section,
 .schedule-section {
   border: 1px solid var(--line);
   background: rgba(255, 253, 247, 0.96);
@@ -242,7 +243,13 @@ h2 {
   align-items: center;
   gap: 6px;
   padding: 4px 2px;
+  cursor: pointer;
   font-size: 0.82rem;
+}
+
+.team-option:has(input:disabled) {
+  cursor: default;
+  opacity: 0.6;
 }
 
 .team-option:hover {
@@ -269,7 +276,6 @@ h2 {
 
 .team-option-label {
   display: contents;
-  cursor: pointer;
 }
 
 .team-code {
@@ -277,9 +283,79 @@ h2 {
   font-weight: 600;
 }
 
+.pool-section,
 .schedule-section {
   margin-top: 14px;
   padding: clamp(14px, 2vw, 22px);
+}
+
+.pool-message {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 12px;
+  padding: 12px 14px;
+  border: 1px dashed #bbbdb5;
+  background: #f8f5ed;
+  color: var(--muted);
+  font-size: 0.86rem;
+}
+
+.pool-error {
+  border-color: var(--orange);
+  background: var(--orange-light);
+  color: #9b3d18;
+}
+
+.pool-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(280px, 320px);
+  align-items: start;
+  gap: 20px;
+}
+
+.pool-available {
+  padding-left: 20px;
+  border-left: 1px solid var(--line);
+}
+
+.pool-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 13px 20px;
+}
+
+.pool-legend {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.pool-legend .division-button:disabled {
+  cursor: default;
+}
+
+.pool-option {
+  grid-template-columns: 18px 16px 36px minmax(0, 1fr) auto;
+}
+
+.pool-option-group {
+  grid-column: span 2;
+}
+
+.pool-option-stats {
+  color: var(--muted);
+  font-size: 0.72rem;
+  white-space: nowrap;
+}
+
+.pool-empty {
+  margin: 0;
+  padding: 4px 2px;
+  color: var(--muted);
+  font-size: 0.82rem;
 }
 
 .past-toggle {
@@ -540,6 +616,17 @@ footer a {
 
   .team-picker {
     grid-template-columns: 1fr;
+  }
+
+  .pool-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .pool-available {
+    padding-top: 13px;
+    padding-left: 0;
+    border-top: 1px solid var(--line);
+    border-left: 0;
   }
 }
 
